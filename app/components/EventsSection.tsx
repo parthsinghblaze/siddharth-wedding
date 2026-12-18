@@ -1,15 +1,8 @@
 "use client";
 
-import React, { useCallback, useMemo, useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import {
-  motion,
-  useMotionValueEvent,
-  useScroll,
-  useSpring,
-  useTransform,
-  type MotionValue,
-} from "motion/react";
+import { motion } from "motion/react";
 import { Calendar, ChevronDown, Clock } from "./Icons";
 import {
   DATE_FILTERS,
@@ -26,91 +19,47 @@ import {
 } from "./Ornaments";
 import { SangeetBackdrop, VidaiBackdrop } from "./FallbackEventArt";
 
-interface DeckCardProps {
+/**
+ * Pure native CSS sticky card — ZERO useScroll / useTransform / useSpring math,
+ * ZERO keyframe clamping bugs on the last cards, ZERO backdrop-blur repaints.
+ * Runs natively on the browser compositor at 60/120fps on every phone & desktop.
+ */
+function EventCard({
+  event,
+  index,
+  total,
+  isHi,
+}: {
   event: WeddingEvent;
   index: number;
   total: number;
   isHi: boolean;
-  smoothProgress: MotionValue<number>;
-}
-
-/**
- * Pure GPU-composited card inside a single sticky stage.
- * Only animates transform (translate3d + scale) and opacity — zero layout thrash,
- * zero z-index fighting, zero backdrop-blur repaint flicker on mobile.
- */
-function DeckCard({ event, index, total, isHi, smoothProgress }: DeckCardProps) {
-  const isFirst = index === 0;
-  const isLast = index === total - 1;
-  const step = total > 1 ? 1 / (total - 1) : 1;
-
-  // This card slides IN from below across [(index-1)*step -> index*step]
-  const enterStart = Math.max(0, (index - 1) * step);
-  const activePoint = index * step;
-  // This card recedes softly as subsequent cards cover it
-  const exitEnd = Math.min(1, activePoint + step);
-  const deepExitEnd = Math.min(1, activePoint + step * 2);
-
-  // Use GPU percentage Y translation so it never reads DOM heights per frame
-  const y = useTransform(
-    smoothProgress,
-    isFirst ? [0, 1] : [enterStart, activePoint, exitEnd],
-    isFirst ? ["0%", "-2%"] : ["112%", "0%", "-3%"]
-  );
-
-  const scale = useTransform(
-    smoothProgress,
-    isLast
-      ? [enterStart, activePoint, 1]
-      : [enterStart, activePoint, exitEnd, deepExitEnd],
-    isLast ? [1, 1, 1] : [1, 1, 0.94, 0.89]
-  );
-
-  const dimOpacity = useTransform(
-    smoothProgress,
-    isLast ? [0, 1] : [activePoint, exitEnd],
-    isLast ? [0, 0] : [0, 0.48]
-  );
-
-  // Hide cards that are buried 3+ layers deep or far offscreen to save GPU memory
-  const visibilityOpacity = useTransform(
-    smoothProgress,
-    isFirst
-      ? [0, Math.min(1, step * 2.6), Math.min(1, step * 3.2)]
-      : [
-          Math.max(0, enterStart - step * 0.15),
-          enterStart,
-          Math.min(1, activePoint + step * 2.6),
-          Math.min(1, activePoint + step * 3.2),
-        ],
-    isFirst
-      ? [1, 1, total > 3 ? 0 : 1]
-      : [0, 1, 1, index < total - 3 ? 0 : 1]
-  );
-
+}) {
   const isBrightArtwork =
     event.id === "shubh-haldi" || event.id === "satyanarayan-puja";
 
+  // Static subtle deck rim offset so previous cards peek gracefully behind
+  const stickyTopPx = 18 + (index % 5) * 6;
+
   return (
-    <motion.div
+    <div
+      className="sticky w-full flex justify-center px-3 sm:px-4"
       style={{
-        y,
-        scale,
-        opacity: visibilityOpacity,
+        top: `${stickyTopPx}px`,
         zIndex: index + 1,
-        transformOrigin: "center top",
-        willChange: "transform, opacity",
       }}
-      className="absolute inset-0 flex items-center justify-center px-3 sm:px-4"
     >
       <article
-        className={`relative w-full max-w-[430px] md:max-w-[480px] h-full max-h-[720px] rounded-[28px] overflow-hidden shadow-[0_26px_70px_rgba(0,0,0,0.58)] ${
+        className={`relative w-full max-w-[430px] md:max-w-[480px] rounded-[28px] overflow-hidden shadow-[0_-8px_36px_rgba(0,0,0,0.34),0_24px_60px_rgba(0,0,0,0.52)] ${
           event.featured ? "border-2" : "border"
         }`}
         style={{
+          height: "min(76vh, 660px)",
+          minHeight: "490px",
           backgroundColor: event.palette.bg,
           borderColor: event.palette.border,
           transform: "translateZ(0)",
+          backfaceVisibility: "hidden",
         }}
       >
         {/* Full-bleed themed Nano Banana watercolor artwork (or layered SVG art) */}
@@ -129,7 +78,7 @@ function DeckCard({ event, index, total, isHi, smoothProgress }: DeckCardProps) 
           <VidaiBackdrop />
         )}
 
-        {/* Delicate edge scrim leaving top arch & bottom ritual artwork vivid */}
+        {/* Delicate edge scrim leaving top arch & bottom ritual art unobstructed */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -167,21 +116,14 @@ function DeckCard({ event, index, total, isHi, smoothProgress }: DeckCardProps) 
           color={event.palette.accent}
         />
 
-        {/* Smooth dimming scrim as the next card slides over */}
-        <motion.div
-          style={{ opacity: dimOpacity }}
-          className="pointer-events-none absolute inset-0 bg-[#120408] z-20"
-          aria-hidden="true"
-        />
-
         {/* Card content layered cleanly inside center negative space */}
         <div className="relative z-10 h-full flex flex-col justify-between p-5 sm:p-6">
-          {/* Top metadata strip — solid translucent vellum (no heavy backdrop-blur flicker) */}
+          {/* Top metadata bar */}
           <div className="flex items-center justify-between gap-2">
             <span
               className="inline-flex items-center px-3 py-1 rounded-full border text-[11px] font-sans font-semibold tabular-nums tracking-[0.14em]"
               style={{
-                backgroundColor: "rgba(18, 6, 8, 0.72)",
+                backgroundColor: "rgba(18, 6, 8, 0.74)",
                 borderColor: event.palette.border,
                 color: event.palette.accent,
               }}
@@ -196,7 +138,7 @@ function DeckCard({ event, index, total, isHi, smoothProgress }: DeckCardProps) 
                   : "font-sans text-[11px] uppercase tracking-[0.1em] font-semibold"
               }`}
               style={{
-                backgroundColor: "rgba(18, 6, 8, 0.72)",
+                backgroundColor: "rgba(18, 6, 8, 0.74)",
                 borderColor: event.palette.border,
                 color: event.palette.text,
               }}
@@ -206,13 +148,13 @@ function DeckCard({ event, index, total, isHi, smoothProgress }: DeckCardProps) 
             </span>
           </div>
 
-          {/* Centered vellum typography panel leaving top & bottom art unobstructed */}
+          {/* Centered vellum typography panel leaving top & bottom art vivid */}
           <div
             className="my-auto mx-auto w-full max-w-[330px] sm:max-w-[365px] rounded-2xl px-5 py-5 sm:px-7 sm:py-6 text-center border shadow-[0_14px_34px_rgba(0,0,0,0.36)]"
             style={{
               backgroundColor: isBrightArtwork
-                ? "rgba(56, 26, 4, 0.80)"
-                : "rgba(18, 6, 10, 0.76)",
+                ? "rgba(56, 26, 4, 0.82)"
+                : "rgba(18, 6, 10, 0.78)",
               borderColor: event.palette.border,
             }}
           >
@@ -307,18 +249,18 @@ function DeckCard({ event, index, total, isHi, smoothProgress }: DeckCardProps) 
           </div>
 
           {/* Bottom spacer keeps painted ritual objects clearly visible */}
-          <div className="flex justify-center min-h-[26px]">
-            {isFirst && total > 1 && (
+          <div className="flex justify-center min-h-[24px]">
+            {index === 0 && total > 1 && (
               <div
                 className="inline-flex items-center gap-1 px-3 py-1 rounded-full border text-[10px] tracking-[0.18em] uppercase"
                 style={{
-                  backgroundColor: "rgba(18, 6, 8, 0.72)",
+                  backgroundColor: "rgba(18, 6, 8, 0.74)",
                   borderColor: event.palette.border,
                   color: event.palette.accent,
                 }}
               >
                 <span className={isHi ? "font-hindi text-xs normal-case tracking-normal" : "font-sans"}>
-                  {isHi ? "नीचे स्क्रॉल करें" : "Scroll Upwards"}
+                  {isHi ? "नीचे स्क्रॉल करें" : "Scroll Down"}
                 </span>
                 <ChevronDown className="w-3 h-3" />
               </div>
@@ -326,125 +268,6 @@ function DeckCard({ event, index, total, isHi, smoothProgress }: DeckCardProps) 
           </div>
         </div>
       </article>
-    </motion.div>
-  );
-}
-
-function StickyCardStage({
-  events,
-  isHi,
-}: {
-  events: WeddingEvent[];
-  isHi: boolean;
-}) {
-  const runwayRef = useRef<HTMLDivElement | null>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  const { scrollYProgress } = useScroll({
-    target: runwayRef,
-    offset: ["start start", "end end"],
-  });
-
-  // Gentle spring removes all scroll-wheel / touch-momentum micro-jitter
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 190,
-    damping: 32,
-    mass: 0.35,
-    restDelta: 0.001,
-  });
-
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (events.length <= 1) {
-      setActiveIndex(0);
-      return;
-    }
-    const idx = Math.min(
-      events.length - 1,
-      Math.max(0, Math.round(latest * (events.length - 1)))
-    );
-    setActiveIndex(idx);
-  });
-
-  const jumpToCard = useCallback(
-    (idx: number) => {
-      const el = runwayRef.current;
-      if (!el || events.length <= 1) return;
-      const rect = el.getBoundingClientRect();
-      const scrollRange = el.offsetHeight - window.innerHeight;
-      if (scrollRange <= 0) return;
-      const targetTop = window.scrollY + rect.top + (idx / (events.length - 1)) * scrollRange;
-      window.scrollTo({ top: targetTop, behavior: "smooth" });
-    },
-    [events.length]
-  );
-
-  // Single event filter -> clean static showcase (no unnecessary runway!)
-  if (events.length === 1) {
-    return (
-      <div className="relative h-[620px] sm:h-[680px] max-h-[82vh] w-full my-8">
-        <DeckCard
-          event={events[0]}
-          index={0}
-          total={1}
-          isHi={isHi}
-          smoothProgress={smoothProgress}
-        />
-      </div>
-    );
-  }
-
-  // Smooth runway: 78vh per transition gives crisp, effortless mobile thumb scrolling
-  const runwayHeightVh = 100 + (events.length - 1) * 76;
-
-  return (
-    <div
-      ref={runwayRef}
-      className="relative w-full mt-6"
-      style={{ height: `${runwayHeightVh}vh` }}
-    >
-      {/* ONE single sticky viewport stage for all cards — zero sticky-on-sticky glitches */}
-      <div className="sticky top-0 h-[100vh] w-full flex flex-col items-center justify-center py-6 sm:py-8 overflow-hidden">
-        {/* Card stack container */}
-        <div className="relative w-full flex-1 min-h-0 max-h-[720px]">
-          {events.map((event, idx) => (
-            <DeckCard
-              key={event.id}
-              event={event}
-              index={idx}
-              total={events.length}
-              isHi={isHi}
-              smoothProgress={smoothProgress}
-            />
-          ))}
-        </div>
-
-        {/* Sleek interactive progress dots + quick jump */}
-        <div className="mt-4 flex items-center justify-center gap-2 z-30">
-          {events.map((event, idx) => {
-            const isActive = idx === activeIndex;
-            return (
-              <button
-                key={event.id}
-                type="button"
-                onClick={() => jumpToCard(idx)}
-                aria-label={isHi ? event.titleHi : event.titleEn}
-                className="p-1 cursor-pointer focus:outline-none"
-              >
-                <span
-                  className="block rounded-full transition-all duration-300"
-                  style={{
-                    width: isActive ? "24px" : "8px",
-                    height: "8px",
-                    backgroundColor: isActive
-                      ? events[activeIndex]?.palette.accent || "#E6CA85"
-                      : "rgba(230, 202, 133, 0.35)",
-                  }}
-                />
-              </button>
-            );
-          })}
-        </div>
-      </div>
     </div>
   );
 }
@@ -478,7 +301,7 @@ export function EventsSection({ lang }: { lang: LangMode }) {
   return (
     <section
       id="events"
-      className="relative bg-gradient-to-b from-crimson-deep via-crimson to-crimson-deep text-cream pt-20 pb-12 sm:pt-24 sm:pb-16"
+      className="relative bg-gradient-to-b from-crimson-deep via-crimson to-crimson-deep text-cream py-20 sm:py-24"
     >
       {/* Clipped background ornament layer — does NOT clip position: sticky */}
       <div
@@ -497,7 +320,7 @@ export function EventsSection({ lang }: { lang: LangMode }) {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
           className="text-center max-w-2xl mx-auto"
         >
           <p
@@ -577,9 +400,20 @@ export function EventsSection({ lang }: { lang: LangMode }) {
         </p>
       </div>
 
-      {/* Single sticky viewport stage */}
-      <div ref={deckAnchorRef} className="relative z-10 w-full">
-        <StickyCardStage key={activeDate} events={filteredEvents} isHi={isHi} />
+      {/* Pure CSS Native Sticky Card Stack — zero JS scroll listeners */}
+      <div
+        ref={deckAnchorRef}
+        className="relative z-10 mt-8 flex flex-col gap-10 sm:gap-14 pb-10 scroll-mt-4"
+      >
+        {filteredEvents.map((event, idx) => (
+          <EventCard
+            key={event.id}
+            event={event}
+            index={idx}
+            total={filteredEvents.length}
+            isHi={isHi}
+          />
+        ))}
       </div>
     </section>
   );
