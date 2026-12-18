@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion } from "motion/react";
 import {
   COUPLE,
@@ -110,6 +111,23 @@ export function InvitationSection({ lang }: { lang: LangMode }) {
             >
               {isHi ? "वर · शुभ परिणय" : "The Groom"}
             </span>
+            {/* Groom watercolor portrait seamlessly blended onto parchment */}
+            <div className="relative w-44 h-56 sm:w-48 sm:h-60 mb-4 arch-card overflow-hidden border border-gold/55 bg-ivory shadow-[0_10px_28px_rgba(92,10,27,0.12)]">
+              <Image
+                src="/images/groom-portrait.jpg"
+                alt={isHi ? "चि. सिद्धार्थ सिंह का चित्रण" : "Illustration of Chi. Siddharth Singh"}
+                fill
+                sizes="(max-width: 640px) 176px, 192px"
+                className="object-cover object-top mix-blend-multiply scale-[1.03]"
+              />
+              <div
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "radial-gradient(ellipse at 50% 45%, transparent 56%, rgba(253,248,238,0.68) 100%)",
+                }}
+              />
+            </div>
             {isHi ? (
               <>
                 <h2 className="font-hindi-display text-3xl text-crimson leading-snug">
@@ -229,6 +247,23 @@ export function InvitationSection({ lang }: { lang: LangMode }) {
             >
               {isHi ? "वधू · शुभ परिणय" : "The Bride"}
             </span>
+            {/* Bride watercolor portrait seamlessly blended onto parchment */}
+            <div className="relative w-44 h-56 sm:w-48 sm:h-60 mb-4 arch-card overflow-hidden border border-gold/55 bg-ivory shadow-[0_10px_28px_rgba(92,10,27,0.12)]">
+              <Image
+                src="/images/bride-portrait.jpg"
+                alt={isHi ? "आयु. वर्तिका सिंह का चित्रण" : "Illustration of Ayu. Vartika Singh"}
+                fill
+                sizes="(max-width: 640px) 176px, 192px"
+                className="object-cover object-top mix-blend-multiply scale-[1.03]"
+              />
+              <div
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "radial-gradient(ellipse at 50% 45%, transparent 56%, rgba(253,248,238,0.68) 100%)",
+                }}
+              />
+            </div>
             {isHi ? (
               <>
                 <h2 className="font-hindi-display text-3xl text-crimson leading-snug">

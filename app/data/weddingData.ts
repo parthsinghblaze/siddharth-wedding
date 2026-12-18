@@ -12,6 +12,17 @@ export type EventIconType =
   | "vivah"
   | "vidai";
 
+export interface EventPalette {
+  bg: string;
+  accent: string;
+  text: string;
+  mutedText: string;
+  badgeBg: string;
+  border: string;
+  scrim: string;
+  panelBg: string;
+}
+
 export interface WeddingEvent {
   id: string;
   dateGroup: string;
@@ -26,6 +37,9 @@ export interface WeddingEvent {
   descriptionHi: string;
   descriptionEn: string;
   icon: EventIconType;
+  image?: string;
+  customArt?: "sangeet" | "vidai";
+  palette: EventPalette;
   theme: "ivory" | "maroon";
   featured?: boolean;
   noteHi?: string;
@@ -144,6 +158,18 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
     descriptionEn:
       "Sacred ceremonial inauguration of the wedding festivities with ancestral blessings.",
     icon: "urdi",
+    image: "/images/event-urdi.jpg",
+    palette: {
+      bg: "#2D1107",
+      accent: "#F0B75E",
+      text: "#FDF4E3",
+      mutedText: "rgba(253, 244, 227, 0.86)",
+      badgeBg: "rgba(218, 130, 42, 0.28)",
+      border: "rgba(240, 183, 94, 0.55)",
+      scrim:
+        "linear-gradient(180deg, rgba(38,14,6,0.72) 0%, rgba(38,14,6,0.22) 38%, rgba(28,10,4,0.86) 76%, rgba(22,7,2,0.95) 100%)",
+      panelBg: "rgba(42, 16, 7, 0.62)",
+    },
     theme: "ivory",
   },
   {
@@ -161,6 +187,18 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
     descriptionEn:
       "An afternoon adorned with intricate henna patterns, folk melodies, and joy.",
     icon: "mehendi",
+    image: "/images/event-mehendi.jpg",
+    palette: {
+      bg: "#07261C",
+      accent: "#E8C974",
+      text: "#F4F9F2",
+      mutedText: "rgba(244, 249, 242, 0.86)",
+      badgeBg: "rgba(18, 92, 68, 0.52)",
+      border: "rgba(232, 201, 116, 0.58)",
+      scrim:
+        "linear-gradient(180deg, rgba(6,30,22,0.74) 0%, rgba(6,30,22,0.18) 40%, rgba(5,24,18,0.85) 75%, rgba(4,18,13,0.95) 100%)",
+      panelBg: "rgba(8, 38, 28, 0.62)",
+    },
     theme: "maroon",
   },
   {
@@ -178,6 +216,18 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
     descriptionEn:
       "Consecration of the sacred wedding canopy amid Vedic chants and prayers.",
     icon: "mandap",
+    image: "/images/event-mandap.jpg",
+    palette: {
+      bg: "#3B1307",
+      accent: "#F5C266",
+      text: "#FFF6E5",
+      mutedText: "rgba(255, 246, 229, 0.86)",
+      badgeBg: "rgba(224, 122, 22, 0.34)",
+      border: "rgba(245, 194, 102, 0.58)",
+      scrim:
+        "linear-gradient(180deg, rgba(52,16,6,0.72) 0%, rgba(52,16,6,0.18) 40%, rgba(42,12,4,0.86) 76%, rgba(30,8,2,0.95) 100%)",
+      panelBg: "rgba(56, 18, 7, 0.60)",
+    },
     theme: "ivory",
   },
   {
@@ -195,6 +245,18 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
     descriptionEn:
       "Traditional sacred earth ritual accompanied by auspicious family songs.",
     icon: "matmangra",
+    image: "/images/event-matmangra.jpg",
+    palette: {
+      bg: "#311408",
+      accent: "#EAB16B",
+      text: "#FDF2E4",
+      mutedText: "rgba(253, 242, 228, 0.86)",
+      badgeBg: "rgba(176, 82, 34, 0.38)",
+      border: "rgba(234, 177, 107, 0.58)",
+      scrim:
+        "linear-gradient(180deg, rgba(44,18,8,0.72) 0%, rgba(44,18,8,0.22) 38%, rgba(32,12,5,0.86) 75%, rgba(24,9,3,0.95) 100%)",
+      panelBg: "rgba(48, 20, 9, 0.62)",
+    },
     theme: "maroon",
   },
   {
@@ -212,6 +274,18 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
     descriptionEn:
       "Sacred prayers and katha seeking Lord Vishnu's blessings for harmony and prosperity.",
     icon: "satyanarayan",
+    image: "/images/event-satyanarayan.jpg",
+    palette: {
+      bg: "#351509",
+      accent: "#F4D484",
+      text: "#FFF7E8",
+      mutedText: "rgba(255, 247, 232, 0.86)",
+      badgeBg: "rgba(182, 98, 32, 0.36)",
+      border: "rgba(244, 212, 132, 0.58)",
+      scrim:
+        "linear-gradient(180deg, rgba(48,18,8,0.72) 0%, rgba(48,18,8,0.2) 38%, rgba(34,12,5,0.86) 75%, rgba(24,9,3,0.95) 100%)",
+      panelBg: "rgba(52, 20, 9, 0.62)",
+    },
     theme: "ivory",
   },
   {
@@ -229,6 +303,18 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
     descriptionEn:
       "A radiant celebration of golden turmeric, marigold blossoms, and heartfelt blessings.",
     icon: "haldi",
+    image: "/images/event-haldi.jpg",
+    palette: {
+      bg: "#482602",
+      accent: "#FFE082",
+      text: "#FFF9E6",
+      mutedText: "rgba(255, 249, 230, 0.88)",
+      badgeBg: "rgba(228, 146, 16, 0.42)",
+      border: "rgba(255, 224, 130, 0.68)",
+      scrim:
+        "linear-gradient(180deg, rgba(64,34,2,0.7) 0%, rgba(64,34,2,0.16) 40%, rgba(50,25,2,0.85) 74%, rgba(38,18,1,0.95) 100%)",
+      panelBg: "rgba(68, 36, 3, 0.58)",
+    },
     theme: "maroon",
   },
   {
@@ -246,6 +332,18 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
     descriptionEn:
       "An enchanting evening of music, dance, dholak rhythms, and family revelry.",
     icon: "sangeet",
+    customArt: "sangeet",
+    palette: {
+      bg: "#0D0C27",
+      accent: "#F4DA8E",
+      text: "#F7F3FF",
+      mutedText: "rgba(247, 243, 255, 0.86)",
+      badgeBg: "rgba(66, 36, 114, 0.52)",
+      border: "rgba(244, 218, 142, 0.6)",
+      scrim:
+        "linear-gradient(180deg, rgba(12,11,36,0.74) 0%, rgba(12,11,36,0.2) 38%, rgba(10,8,30,0.86) 75%, rgba(7,5,22,0.95) 100%)",
+      panelBg: "rgba(18, 14, 48, 0.62)",
+    },
     theme: "ivory",
   },
   {
@@ -263,6 +361,18 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
     descriptionEn:
       "A celebratory royal dinner feast hosted in honor of our cherished guests.",
     icon: "pritibhoj",
+    image: "/images/event-pritibhoj.jpg",
+    palette: {
+      bg: "#280814",
+      accent: "#ECC26D",
+      text: "#FDF0F2",
+      mutedText: "rgba(253, 240, 242, 0.86)",
+      badgeBg: "rgba(130, 28, 56, 0.48)",
+      border: "rgba(236, 194, 109, 0.58)",
+      scrim:
+        "linear-gradient(180deg, rgba(36,7,18,0.72) 0%, rgba(36,7,18,0.2) 40%, rgba(28,5,14,0.86) 76%, rgba(20,3,10,0.95) 100%)",
+      panelBg: "rgba(40, 9, 20, 0.62)",
+    },
     theme: "maroon",
   },
   {
@@ -271,7 +381,7 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
     dateGroupLabelHi: "मंगलवार, 19 जनवरी 2027",
     dateGroupLabelEn: "Tuesday, 19 January 2027",
     titleHi: "शुभ विवाह",
-    titleEn: "Shubh Vivah (Wedding)",
+    titleEn: "Shubh Vivah",
     dayDateHi: "मंगलवार दि. 19/01/2027",
     dayDateEn: "Tuesday, 19 Jan 2027",
     timeHi: "शाम 07.00 बजे",
@@ -280,6 +390,18 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
     descriptionEn:
       "The sacred union of Siddharth & Vartika with varmala, pheras, and eternal vows.",
     icon: "vivah",
+    image: "/images/event-vivah.jpg",
+    palette: {
+      bg: "#3B0410",
+      accent: "#F8E09A",
+      text: "#FFF6E6",
+      mutedText: "rgba(255, 246, 230, 0.9)",
+      badgeBg: "rgba(165, 24, 48, 0.52)",
+      border: "rgba(248, 224, 154, 0.85)",
+      scrim:
+        "linear-gradient(180deg, rgba(50,4,14,0.74) 0%, rgba(50,4,14,0.16) 40%, rgba(40,3,11,0.84) 74%, rgba(28,2,8,0.95) 100%)",
+      panelBg: "rgba(62, 7, 19, 0.64)",
+    },
     theme: "maroon",
     featured: true,
   },
@@ -298,6 +420,18 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
     descriptionEn:
       "A heartfelt farewell filled with blessings and love as a new journey begins.",
     icon: "vidai",
+    customArt: "vidai",
+    palette: {
+      bg: "#30121E",
+      accent: "#F4C7B5",
+      text: "#FDF2F0",
+      mutedText: "rgba(253, 242, 240, 0.86)",
+      badgeBg: "rgba(138, 58, 78, 0.45)",
+      border: "rgba(244, 199, 181, 0.6)",
+      scrim:
+        "linear-gradient(180deg, rgba(44,16,28,0.7) 0%, rgba(44,16,28,0.2) 40%, rgba(34,12,21,0.86) 75%, rgba(24,8,15,0.95) 100%)",
+      panelBg: "rgba(48, 18, 30, 0.60)",
+    },
     theme: "ivory",
     noteHi: "*मुद्रित पत्रिका में तिथि 20/02/2026 अंकित है (संभवतः 20/01/2027)।",
     noteEn:
