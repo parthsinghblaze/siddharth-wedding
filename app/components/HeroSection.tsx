@@ -1,0 +1,305 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import Image from "next/image";
+import { motion } from "motion/react";
+import { CalendarPlus, ChevronDown, MapPin } from "./Icons";
+import { COUPLE, INVOCATIONS, WEDDING_DATE_ISO, type LangMode } from "../data/weddingData";
+import { FloatingParticles } from "./FloatingParticles";
+import { GaneshaIcon, LotusDivider, SVMonogram } from "./Ornaments";
+import { downloadWeddingICS } from "../utils/calendar";
+
+interface TimeLeft {
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+  isPast: boolean;
+}
+
+function calculateTimeLeft(): TimeLeft {
+  const target = new Date(WEDDING_DATE_ISO).getTime();
+  const now = Date.now();
+  const diff = target - now;
+
+  if (diff <= 0) {
+    return { days: 0, hours: 0, minutes: 0, seconds: 0, isPast: true };
+  }
+
+  return {
+    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((diff / (1000 * 60)) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
+    isPast: false,
+  };
+}
+
+export function HeroSection({
+  lang,
+  onScrollToEvents,
+}: {
+  lang: LangMode;
+  onScrollToEvents: () => void;
+}) {
+  const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
+
+  useEffect(() => {
+    const tick = () => setTimeLeft(calculateTimeLeft());
+    const initId = setTimeout(tick, 0);
+    const id = setInterval(tick, 1000);
+    return () => {
+      clearTimeout(initId);
+      clearInterval(id);
+    };
+  }, []);
+
+  const showHi = lang === "both" || lang === "hi";
+  const showEn = lang === "both" || lang === "en";
+
+  const units = [
+    { value: timeLeft ? String(timeLeft.days).padStart(2, "0") : "--", labelEn: "Days", labelHi: "दिन" },
+    { value: timeLeft ? String(timeLeft.hours).padStart(2, "0") : "--", labelEn: "Hours", labelHi: "घंटे" },
+    { value: timeLeft ? String(timeLeft.minutes).padStart(2, "0") : "--", labelEn: "Minutes", labelHi: "मिनट" },
+    { value: timeLeft ? String(timeLeft.seconds).padStart(2, "0") : "--", labelEn: "Seconds", labelHi: "सेकंड" },
+  ];
+
+  return (
+    <section
+      id="hero"
+      className="relative min-h-[100svh] flex flex-col items-center justify-center overflow-hidden bg-crimson-deep text-cream px-4 py-14 sm:py-20"
+    >
+      {/* Bespoke generated Rajasthani palace jharokha courtyard artwork */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/images/hero-palace-bg.jpg"
+          alt="Royal Rajasthani Palace Courtyard Jharokha"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center opacity-55"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse at 50% 42%, rgba(92,10,27,0.38) 0%, rgba(58,6,17,0.72) 65%, rgba(36,3,10,0.94) 100%)",
+          }}
+        />
+      </div>
+
+      {/* Subtle floating marigold petals & warm golden diya bokeh */}
+      <FloatingParticles className="absolute inset-0 z-[1] w-full h-full" density={36} />
+
+      {/* Outer scalloped Jharokha Arch royal frame */}
+      <div className="relative z-10 w-full max-w-xl mx-auto">
+        <div className="relative px-5 pt-10 pb-9 sm:px-10 sm:pt-14 sm:pb-12 arch-card border border-gold/55 bg-crimson-deep/45 backdrop-blur-[3px] shadow-[0_28px_80px_rgba(0,0,0,0.55),inset_0_0_40px_rgba(200,155,60,0.12)]">
+          {/* Inner hairline gold arch border */}
+          <div
+            className="absolute inset-2 sm:inset-3 arch-card border border-gold-champagne/30 pointer-events-none"
+            aria-hidden="true"
+          />
+
+          {/* Top decorative crown finial */}
+          <div
+            className="absolute -top-3.5 left-1/2 -translate-x-1/2 flex items-center justify-center w-7 h-7 rounded-full bg-crimson-deep border border-gold shadow"
+            aria-hidden="true"
+          >
+            <span className="w-2.5 h-2.5 rounded-full bg-gold-champagne" />
+          </div>
+
+          <div className="relative z-10 flex flex-col items-center text-center">
+            {/* Ganesha emblem + top invocation */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col items-center"
+            >
+              <GaneshaIcon className="w-14 h-14 sm:w-16 sm:h-16 drop-shadow-[0_4px_18px_rgba(230,202,133,0.4)]" />
+              {showHi && (
+                <p className="mt-2 font-hindi text-gold-champagne text-base sm:text-lg tracking-wide">
+                  {INVOCATIONS.ganeshaHi}
+                </p>
+              )}
+              {showEn && !showHi && (
+                <p className="mt-2 font-serif-regal italic text-gold-champagne text-lg tracking-wider">
+                  {INVOCATIONS.ganeshaEn}
+                </p>
+              )}
+            </motion.div>
+
+            {/* Small SV monogram crest */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.85, delay: 0.12 }}
+              className="mt-3"
+            >
+              <SVMonogram size="sm" variant="outline" />
+            </motion.div>
+
+            {/* Shubh Vivah header */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.9, delay: 0.18 }}
+              className="mt-5"
+            >
+              {showHi && (
+                <p className="font-hindi-display text-xl sm:text-2xl text-gold-champagne/95 tracking-wide">
+                  {COUPLE.eventTitleHi}
+                </p>
+              )}
+              {showEn && (
+                <p className="font-sans text-[11px] sm:text-xs uppercase tracking-[0.28em] text-cream/80 mt-1">
+                  {COUPLE.eventTitleEn} · {COUPLE.cityEn}
+                </p>
+              )}
+            </motion.div>
+
+            <LotusDivider variant="light" className="my-4" />
+
+            {/* Couple Names */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.05, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full"
+            >
+              {showHi && !showEn ? (
+                <h1 className="font-hindi-display text-gold-foil text-4xl sm:text-5xl leading-[1.2] tracking-wide">
+                  <span className="block">{COUPLE.groom.nameHi}</span>
+                  <span className="block text-2xl sm:text-3xl text-gold-champagne my-1 font-hindi">
+                    एवं
+                  </span>
+                  <span className="block">{COUPLE.bride.nameHi}</span>
+                </h1>
+              ) : (
+                <h1 className="font-display text-gold-foil text-[2rem] sm:text-[2.9rem] leading-[1.18] tracking-[0.04em] font-bold">
+                  <span className="block">{COUPLE.groom.nameEn}</span>
+                  <span className="block font-serif-regal italic font-normal text-gold-champagne text-2xl sm:text-3xl my-1">
+                    &amp;
+                  </span>
+                  <span className="block">{COUPLE.bride.nameEn}</span>
+                </h1>
+              )}
+              {showHi && showEn && (
+                <p className="mt-2 font-hindi text-cream/90 text-base sm:text-lg tracking-wide">
+                  चि. सिद्धार्थ सिंह (काऊ) <span className="text-gold-champagne mx-1.5">संग</span> आयु. वर्तिका सिंह (खुशी)
+                </p>
+              )}
+            </motion.div>
+
+            {/* Date & Venue Ribbon */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.9, delay: 0.35 }}
+              className="mt-6 inline-flex flex-col items-center gap-1 px-6 py-3 rounded-xl border border-gold/45 bg-crimson/70 shadow-inner"
+            >
+              {showHi && (
+                <p className="font-hindi text-gold-champagne text-base sm:text-lg">
+                  {COUPLE.dateHi}
+                </p>
+              )}
+              {showEn && (
+                <p className="font-serif-regal text-lg sm:text-xl font-semibold tracking-wide text-cream">
+                  {COUPLE.dateEn}
+                </p>
+              )}
+              <p className="flex items-center gap-1.5 text-[11px] font-sans uppercase tracking-[0.18em] text-gold-champagne/85 mt-0.5">
+                <MapPin className="w-3.5 h-3.5 text-saffron" />
+                <span>{showHi && !showEn ? "अरिहंत प्रेस्टिज, वापी, गुजरात" : "Arihant Prestige · Vapi, Gujarat"}</span>
+              </p>
+            </motion.div>
+
+            {/* Live Countdown Timer */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.9, delay: 0.44 }}
+              className="mt-7 w-full"
+            >
+              <p className="text-[11px] font-sans uppercase tracking-[0.24em] text-gold-champagne/80 mb-3">
+                {timeLeft?.isPast
+                  ? showHi && !showEn
+                    ? "शुभ विवाह उत्सव आरंभ"
+                    : "The Celebration Has Begun"
+                  : showHi && !showEn
+                    ? "शुभ लग्न में शेष समय"
+                    : "Countdown to Shubh Vivah"}
+              </p>
+              <div className="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto">
+                {units.map((unit) => (
+                  <div
+                    key={unit.labelEn}
+                    className="flex flex-col items-center justify-center py-2.5 sm:py-3 px-1 rounded-lg border border-gold/45 bg-crimson-deep/75 backdrop-blur-xs"
+                  >
+                    <span className="font-serif-regal tabular-nums text-2xl sm:text-3xl font-bold text-gold-champagne leading-none">
+                      {unit.value}
+                    </span>
+                    <span className="mt-1.5 text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.14em] text-cream/75">
+                      {showHi && !showEn ? unit.labelHi : unit.labelEn}
+                    </span>
+                    {showHi && showEn && (
+                      <span className="font-hindi text-[10px] text-gold/80 leading-none mt-0.5">
+                        {unit.labelHi}
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Primary & Secondary Actions */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.9, delay: 0.52 }}
+              className="mt-7 flex flex-wrap items-center justify-center gap-3"
+            >
+              <button
+                type="button"
+                onClick={onScrollToEvents}
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-gold-deep via-gold to-gold-deep text-crimson-deep font-sans text-xs font-semibold uppercase tracking-[0.18em] shadow-[0_8px_24px_rgba(0,0,0,0.4)] hover:brightness-110 transition-all cursor-pointer"
+              >
+                <span>{showHi && !showEn ? "कार्यक्रम देखें" : "View Events"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={downloadWeddingICS}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold/60 bg-crimson-deep/60 text-gold-champagne font-sans text-xs font-medium uppercase tracking-[0.15em] hover:bg-crimson/80 hover:border-gold-champagne transition-all cursor-pointer"
+              >
+                <CalendarPlus className="w-3.5 h-3.5" />
+                <span>{showHi && !showEn ? "कैलेंडर में जोड़ें" : "Save the Date"}</span>
+              </button>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+
+      {/* Gentle scroll indicator */}
+      <motion.button
+        type="button"
+        onClick={onScrollToEvents}
+        aria-label="Scroll down"
+        animate={{ y: [0, 6, 0] }}
+        transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+        className="relative z-10 mt-6 flex flex-col items-center gap-1 text-gold-champagne/75 hover:text-gold-champagne transition-colors cursor-pointer"
+      >
+        <span className="text-[10px] font-sans uppercase tracking-[0.26em]">
+          {showHi && !showEn ? "नीचे स्क्रॉल करें" : "Scroll to Explore"}
+        </span>
+        <ChevronDown className="w-4 h-4" />
+      </motion.button>
+    </section>
+  );
+}
