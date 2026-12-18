@@ -121,7 +121,7 @@ function EventCard({
           {/* Top metadata bar */}
           <div className="flex items-center justify-between gap-2">
             <span
-              className="inline-flex items-center px-3 py-1 rounded-full border text-[11px] font-sans font-semibold tabular-nums tracking-[0.14em]"
+              className="inline-flex items-center px-3.5 py-1 rounded-full border text-xs sm:text-[13px] font-sans font-semibold tabular-nums tracking-[0.14em]"
               style={{
                 backgroundColor: "rgba(18, 6, 8, 0.74)",
                 borderColor: event.palette.border,
@@ -132,10 +132,10 @@ function EventCard({
             </span>
 
             <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border ${
                 isHi
-                  ? "font-hindi text-xs"
-                  : "font-sans text-[11px] uppercase tracking-[0.1em] font-semibold"
+                  ? "font-hindi text-sm"
+                  : "font-sans text-xs uppercase tracking-[0.1em] font-semibold"
               }`}
               style={{
                 backgroundColor: "rgba(18, 6, 8, 0.74)",
@@ -193,14 +193,14 @@ function EventCard({
 
             {isHi ? (
               <h3
-                className="font-hindi-display text-3xl sm:text-4xl leading-[1.18] tracking-wide"
+                className="font-hindi-display text-[2.2rem] sm:text-[2.65rem] leading-[1.15] tracking-wide"
                 style={{ color: event.palette.accent }}
               >
                 {event.titleHi}
               </h3>
             ) : (
               <h3
-                className="font-display text-2xl sm:text-3xl font-bold leading-[1.18] tracking-[0.04em]"
+                className="font-display text-[1.95rem] sm:text-[2.3rem] font-bold leading-[1.16] tracking-[0.04em]"
                 style={{ color: event.palette.accent }}
               >
                 {event.titleEn}
@@ -208,16 +208,16 @@ function EventCard({
             )}
 
             <div
-              className="w-16 h-px mx-auto my-2.5"
+              className="w-16 h-px mx-auto my-3"
               style={{ backgroundColor: event.palette.border }}
               aria-hidden="true"
             />
 
             <div
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border font-semibold ${
+              className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border font-semibold ${
                 isHi
-                  ? "font-hindi text-sm"
-                  : "font-sans text-xs uppercase tracking-[0.14em]"
+                  ? "font-hindi text-base"
+                  : "font-sans text-[13px] sm:text-sm uppercase tracking-[0.12em]"
               }`}
               style={{
                 backgroundColor: event.palette.badgeBg,
@@ -225,13 +225,13 @@ function EventCard({
                 color: event.palette.text,
               }}
             >
-              <Clock className="w-3.5 h-3.5" />
+              <Clock className="w-4 h-4" />
               <span>{isHi ? event.timeHi : event.timeEn}</span>
             </div>
 
             <p
-              className={`mt-3 leading-relaxed ${
-                isHi ? "font-hindi text-[15px] sm:text-base" : "font-body text-sm"
+              className={`mt-4 leading-relaxed ${
+                isHi ? "font-hindi text-lg sm:text-[19px]" : "font-body text-base sm:text-[17px]"
               }`}
               style={{ color: event.palette.mutedText }}
             >
@@ -240,7 +240,7 @@ function EventCard({
 
             {event.noteEn && (
               <p
-                className="mt-2 text-[11px] italic opacity-90"
+                className="mt-2.5 text-xs italic opacity-90"
                 style={{ color: event.palette.accent }}
               >
                 {isHi ? event.noteHi : event.noteEn}
@@ -344,13 +344,13 @@ export function EventsSection({ lang }: { lang: LangMode }) {
           <LotusDivider variant="light" className="my-5" />
 
           {isHi ? (
-            <div className="font-hindi text-cream/90 text-base sm:text-lg leading-relaxed space-y-0.5">
+            <div className="font-hindi text-cream/95 text-lg sm:text-xl leading-relaxed space-y-1">
               {INVOCATIONS.ganeshaShlokaHi.map((line) => (
                 <p key={line}>{line}</p>
               ))}
             </div>
           ) : (
-            <p className="mt-2 font-serif-regal italic text-gold-champagne/85 text-base sm:text-lg">
+            <p className="mt-2 font-serif-regal italic text-gold-champagne/90 text-lg sm:text-xl">
               {INVOCATIONS.ganeshaShlokaEn}
             </p>
           )}

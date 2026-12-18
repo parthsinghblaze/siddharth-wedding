@@ -46,17 +46,17 @@ export function InvitationSection({ lang }: { lang: LangMode }) {
         <motion.div {...revealProps} className="text-center max-w-2xl mx-auto">
           <LotusDivider variant="gold" className="mb-6" />
           {isHi ? (
-            <div className="font-hindi text-vermilion text-lg sm:text-xl leading-relaxed space-y-1">
+            <div className="font-hindi text-vermilion text-xl sm:text-2xl leading-relaxed space-y-1.5">
               {INVOCATIONS.vishnuShlokaHi.map((line) => (
                 <p key={line}>{line}</p>
               ))}
             </div>
           ) : (
             <>
-              <p className="font-serif-regal italic text-vermilion text-lg sm:text-xl leading-relaxed">
+              <p className="font-serif-regal italic text-vermilion text-xl sm:text-2xl leading-relaxed">
                 {INVOCATIONS.vishnuShlokaEn}
               </p>
-              <p className="mt-2 font-sans text-xs text-espresso-muted/85 max-w-xl mx-auto">
+              <p className="mt-2 font-sans text-sm text-espresso-muted/90 max-w-xl mx-auto">
                 ({INVOCATIONS.vishnuMeaning})
               </p>
             </>
@@ -72,19 +72,19 @@ export function InvitationSection({ lang }: { lang: LangMode }) {
         >
           {isHi ? (
             <>
-              <p className="font-hindi-display text-2xl sm:text-3xl text-crimson">
+              <p className="font-hindi-display text-3xl sm:text-4xl text-crimson">
                 {INVITATION_MESSAGE.salutationHi}
               </p>
-              <p className="mt-3 font-hindi text-lg sm:text-xl text-espresso leading-relaxed">
+              <p className="mt-3 font-hindi text-xl sm:text-2xl text-espresso leading-relaxed">
                 {INVITATION_MESSAGE.graceHi}
               </p>
             </>
           ) : (
             <>
-              <p className="font-serif-regal italic text-3xl text-crimson">
+              <p className="font-serif-regal italic text-3xl sm:text-4xl text-crimson">
                 {INVITATION_MESSAGE.salutationEn}
               </p>
-              <p className="mt-2 font-body text-sm sm:text-base text-espresso-muted leading-relaxed">
+              <p className="mt-2.5 font-body text-base sm:text-lg text-espresso-muted leading-relaxed">
                 {INVITATION_MESSAGE.graceEn}
               </p>
             </>
@@ -105,8 +105,8 @@ export function InvitationSection({ lang }: { lang: LangMode }) {
             />
             <span
               className={`text-vermilion font-semibold mb-3 ${isHi
-                  ? "font-hindi text-sm tracking-wide"
-                  : "font-sans text-[10px] uppercase tracking-[0.26em]"
+                  ? "font-hindi text-base tracking-wide"
+                  : "font-sans text-xs uppercase tracking-[0.24em]"
                 }`}
             >
               {isHi ? "वर · शुभ परिणय" : "The Groom"}
@@ -148,20 +148,20 @@ export function InvitationSection({ lang }: { lang: LangMode }) {
 
             <div className="w-16 h-px bg-gold/60 my-4" />
 
-            <div className="space-y-3 text-sm leading-relaxed">
+            <div className="space-y-3.5 text-base leading-relaxed">
               <div>
                 <p
                   className={`text-gold-deep font-semibold ${isHi
-                      ? "font-hindi text-xs tracking-wide"
-                      : "text-[10px] font-sans uppercase tracking-[0.2em]"
+                      ? "font-hindi text-sm tracking-wide"
+                      : "text-xs font-sans uppercase tracking-[0.2em]"
                     }`}
                 >
                   {isHi ? COUPLE.groom.relationHi : COUPLE.groom.relationEn}
                 </p>
                 <p
                   className={`mt-0.5 ${isHi
-                      ? "font-hindi text-base text-espresso"
-                      : "font-body text-espresso text-sm"
+                      ? "font-hindi text-lg text-espresso"
+                      : "font-body text-espresso text-base"
                     }`}
                 >
                   {isHi ? COUPLE.groom.parentsHi : COUPLE.groom.parentsEn}
@@ -171,16 +171,16 @@ export function InvitationSection({ lang }: { lang: LangMode }) {
               <div>
                 <p
                   className={`text-gold-deep font-semibold ${isHi
-                      ? "font-hindi text-xs tracking-wide"
-                      : "text-[10px] font-sans uppercase tracking-[0.2em]"
+                      ? "font-hindi text-sm tracking-wide"
+                      : "text-xs font-sans uppercase tracking-[0.2em]"
                     }`}
                 >
                   {isHi ? COUPLE.groom.nativeLabelHi : COUPLE.groom.nativeLabelEn}
                 </p>
                 <p
                   className={`mt-0.5 ${isHi
-                      ? "font-hindi text-[15px] text-espresso"
-                      : "font-body text-espresso-muted text-xs sm:text-[13px]"
+                      ? "font-hindi text-[17px] text-espresso"
+                      : "font-body text-espresso-muted text-[15px]"
                     }`}
                 >
                   {isHi ? COUPLE.groom.nativeHi : COUPLE.groom.nativeEn}
@@ -190,16 +190,16 @@ export function InvitationSection({ lang }: { lang: LangMode }) {
               <div>
                 <p
                   className={`text-gold-deep font-semibold ${isHi
-                      ? "font-hindi text-xs tracking-wide"
-                      : "text-[10px] font-sans uppercase tracking-[0.2em]"
+                      ? "font-hindi text-sm tracking-wide"
+                      : "text-xs font-sans uppercase tracking-[0.2em]"
                     }`}
                 >
                   {isHi ? COUPLE.groom.residenceLabelHi : COUPLE.groom.residenceLabelEn}
                 </p>
                 <p
                   className={`mt-0.5 ${isHi
-                      ? "font-hindi text-[15px] text-espresso"
-                      : "font-body text-espresso-muted text-xs sm:text-[13px]"
+                      ? "font-hindi text-[17px] text-espresso"
+                      : "font-body text-espresso-muted text-[15px]"
                     }`}
                 >
                   {isHi ? COUPLE.groom.residenceHi : COUPLE.groom.residenceEn}
@@ -241,8 +241,8 @@ export function InvitationSection({ lang }: { lang: LangMode }) {
             />
             <span
               className={`text-vermilion font-semibold mb-3 ${isHi
-                  ? "font-hindi text-sm tracking-wide"
-                  : "font-sans text-[10px] uppercase tracking-[0.26em]"
+                  ? "font-hindi text-base tracking-wide"
+                  : "font-sans text-xs uppercase tracking-[0.24em]"
                 }`}
             >
               {isHi ? "वधू · शुभ परिणय" : "The Bride"}
@@ -284,20 +284,20 @@ export function InvitationSection({ lang }: { lang: LangMode }) {
 
             <div className="w-16 h-px bg-gold/60 my-4" />
 
-            <div className="space-y-3 text-sm leading-relaxed">
+            <div className="space-y-3.5 text-base leading-relaxed">
               <div>
                 <p
                   className={`text-gold-deep font-semibold ${isHi
-                      ? "font-hindi text-xs tracking-wide"
-                      : "text-[10px] font-sans uppercase tracking-[0.2em]"
+                      ? "font-hindi text-sm tracking-wide"
+                      : "text-xs font-sans uppercase tracking-[0.2em]"
                     }`}
                 >
                   {isHi ? COUPLE.bride.relationHi : COUPLE.bride.relationEn}
                 </p>
                 <p
                   className={`mt-0.5 ${isHi
-                      ? "font-hindi text-base text-espresso"
-                      : "font-body text-espresso text-sm"
+                      ? "font-hindi text-lg text-espresso"
+                      : "font-body text-espresso text-base"
                     }`}
                 >
                   {isHi ? COUPLE.bride.parentsHi : COUPLE.bride.parentsEn}
@@ -307,16 +307,16 @@ export function InvitationSection({ lang }: { lang: LangMode }) {
               <div>
                 <p
                   className={`text-gold-deep font-semibold ${isHi
-                      ? "font-hindi text-xs tracking-wide"
-                      : "text-[10px] font-sans uppercase tracking-[0.2em]"
+                      ? "font-hindi text-sm tracking-wide"
+                      : "text-xs font-sans uppercase tracking-[0.2em]"
                     }`}
                 >
                   {isHi ? COUPLE.bride.residenceLabelHi : COUPLE.bride.residenceLabelEn}
                 </p>
                 <p
                   className={`mt-0.5 ${isHi
-                      ? "font-hindi text-[15px] text-espresso"
-                      : "font-body text-espresso-muted text-xs sm:text-[13px]"
+                      ? "font-hindi text-[17px] text-espresso"
+                      : "font-body text-espresso-muted text-[15px]"
                     }`}
                 >
                   {isHi ? COUPLE.bride.residenceHi : COUPLE.bride.residenceEn}
@@ -363,21 +363,21 @@ export function InvitationSection({ lang }: { lang: LangMode }) {
 
           {isHi ? (
             <>
-              <h3 className="font-hindi-display text-2xl sm:text-3xl text-vermilion">
+              <h3 className="font-hindi-display text-3xl sm:text-4xl text-vermilion">
                 {INVITATION_MESSAGE.ceremonyTitleHi}
               </h3>
               <div className="w-24 h-px bg-gold/60 mx-auto my-4" />
-              <p className="font-hindi text-lg sm:text-xl text-espresso leading-relaxed">
+              <p className="font-hindi text-xl sm:text-2xl text-espresso leading-relaxed">
                 {INVITATION_MESSAGE.ceremonyBodyHi}
               </p>
             </>
           ) : (
             <>
-              <h3 className="font-serif-regal text-2xl sm:text-3xl font-bold text-vermilion tracking-wide">
+              <h3 className="font-serif-regal text-3xl sm:text-4xl font-bold text-vermilion tracking-wide">
                 {INVITATION_MESSAGE.ceremonyTitleEn}
               </h3>
               <div className="w-24 h-px bg-gold/60 mx-auto my-4" />
-              <p className="font-body text-sm sm:text-base text-espresso-muted leading-relaxed">
+              <p className="font-body text-base sm:text-lg text-espresso-muted leading-relaxed">
                 {INVITATION_MESSAGE.ceremonyBodyEn}
               </p>
             </>

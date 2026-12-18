@@ -193,7 +193,7 @@ export function OpeningCurtain({
                 <GaneshaIcon className="w-12 h-12 sm:w-14 sm:h-14 drop-shadow-[0_4px_16px_rgba(242,213,136,0.3)]" />
                 <p
                   className={`mt-2 text-[#F2D588] tracking-wide ${
-                    isHi ? "font-hindi text-sm sm:text-base" : "font-serif-regal italic text-base sm:text-lg"
+                    isHi ? "font-hindi text-base sm:text-lg" : "font-serif-regal italic text-xl sm:text-2xl"
                   }`}
                 >
                   {isHi ? INVOCATIONS.ganeshaHi : INVOCATIONS.ganeshaEn}
@@ -222,29 +222,29 @@ export function OpeningCurtain({
                 {/* Harmonious high-contrast Warm Ivory + Champagne Gold Typography */}
                 {isHi ? (
                   <>
-                    <p className="font-hindi text-[#F2D588] text-sm sm:text-base tracking-wide">
+                    <p className="font-hindi text-[#F2D588] text-base sm:text-lg tracking-wide">
                       {COUPLE.eventTitleHi}
                     </p>
-                    <h1 className="mt-1.5 font-hindi-display text-[#FFF4DE] text-3xl sm:text-[2.6rem] leading-[1.2] tracking-wide drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
-                      सिद्धार्थ <span className="text-[#E8C974] mx-1 font-hindi text-2xl">एवं</span> वर्तिका
+                    <h1 className="mt-1.5 font-hindi-display text-[#FFF4DE] text-4xl sm:text-[3rem] leading-[1.18] tracking-wide drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
+                      सिद्धार्थ <span className="text-[#E8C974] mx-1 font-hindi text-2xl sm:text-3xl">एवं</span> वर्तिका
                     </h1>
-                    <p className="mt-2.5 font-hindi text-sm sm:text-base text-[#FFEED2]/82">
+                    <p className="mt-3 font-hindi text-base sm:text-lg text-[#FFEED2]/88">
                       {COUPLE.dateHi} · {COUPLE.cityHi}
                     </p>
                   </>
                 ) : (
                   <>
-                    <p className="font-sans text-[11px] uppercase tracking-[0.28em] text-[#F2D588]">
+                    <p className="font-sans text-xs sm:text-sm uppercase tracking-[0.26em] text-[#F2D588]">
                       {COUPLE.eventTitleEn}
                     </p>
-                    <h1 className="mt-2 font-display text-[#FFF4DE] text-[1.8rem] sm:text-[2.25rem] font-bold leading-[1.2] tracking-[0.04em] drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
+                    <h1 className="mt-2 font-display text-[#FFF4DE] text-[2.1rem] sm:text-[2.6rem] font-bold leading-[1.18] tracking-[0.04em] drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
                       Siddharth
-                      <span className="block font-serif-regal italic font-normal text-[#E8C974] text-2xl my-0.5">
+                      <span className="block font-serif-regal italic font-normal text-[#E8C974] text-2xl sm:text-3xl my-0.5">
                         &amp;
                       </span>
                       Vartika
                     </h1>
-                    <p className="mt-2.5 font-sans text-[11px] uppercase tracking-[0.22em] text-[#FFEED2]/82">
+                    <p className="mt-3 font-sans text-xs sm:text-sm uppercase tracking-[0.18em] text-[#FFEED2]/88">
                       {COUPLE.dateEn} · {COUPLE.cityEn}
                     </p>
                   </>
@@ -254,18 +254,18 @@ export function OpeningCurtain({
                 <button
                   type="button"
                   onClick={handleOpen}
-                  className={`mt-7 inline-flex items-center justify-center px-9 py-3.5 rounded-full bg-gradient-to-r from-[#C99B3B] via-[#F4D98D] to-[#C99B3B] text-[#2B030C] border border-[#FFF2CA]/70 shadow-[0_12px_30px_rgba(0,0,0,0.5),0_0_24px_rgba(223,185,98,0.22)] transition-all duration-400 hover:brightness-110 hover:scale-[1.03] cursor-pointer ${
+                  className={`mt-7 inline-flex items-center justify-center px-9 py-4 rounded-full bg-gradient-to-r from-[#C99B3B] via-[#F4D98D] to-[#C99B3B] text-[#2B030C] border border-[#FFF2CA]/70 shadow-[0_12px_30px_rgba(0,0,0,0.5),0_0_24px_rgba(223,185,98,0.22)] transition-all duration-400 hover:brightness-110 hover:scale-[1.03] cursor-pointer ${
                     isHi
-                      ? "font-hindi text-base font-bold tracking-wide"
-                      : "font-sans text-xs font-bold uppercase tracking-[0.22em]"
+                      ? "font-hindi text-lg font-bold tracking-wide"
+                      : "font-sans text-sm font-bold uppercase tracking-[0.2em]"
                   }`}
                 >
                   {isHi ? "निमंत्रण खोलें" : "Open Invitation"}
                 </button>
 
                 <p
-                  className={`mt-3.5 text-[#FFEED2]/60 ${
-                    isHi ? "font-hindi text-xs" : "font-sans text-[11px] tracking-wide"
+                  className={`mt-3.5 text-[#FFEED2]/70 ${
+                    isHi ? "font-hindi text-sm" : "font-sans text-xs tracking-wide"
                   }`}
                 >
                   {isHi

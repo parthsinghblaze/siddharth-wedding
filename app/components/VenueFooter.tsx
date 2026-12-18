@@ -96,8 +96,8 @@ export function VenueFooter({ lang }: { lang: LangMode }) {
           <p
             className={`leading-relaxed max-w-xl mx-auto ${
               isHi
-                ? "font-hindi text-lg sm:text-xl text-cream"
-                : "font-body text-sm sm:text-base text-gold-champagne/95"
+                ? "font-hindi text-xl sm:text-2xl text-cream"
+                : "font-body text-base sm:text-lg text-gold-champagne/95"
             }`}
           >
             {isHi ? VENUE.addressHi : VENUE.addressEn}
@@ -188,7 +188,7 @@ export function VenueFooter({ lang }: { lang: LangMode }) {
                   className="group flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl border border-gold/45 bg-crimson/70 text-cream hover:border-gold-champagne hover:bg-vermilion/80 transition-all duration-300"
                 >
                   <Phone className="w-4 h-4 text-gold-champagne group-hover:scale-110 transition-transform" />
-                  <span className="font-sans text-sm font-medium tracking-wide tabular-nums">
+                  <span className="font-sans text-base sm:text-lg font-medium tracking-wide tabular-nums">
                     {contact.display}
                   </span>
                 </a>
@@ -201,14 +201,14 @@ export function VenueFooter({ lang }: { lang: LangMode }) {
         <div className="mt-14 flex flex-col items-center">
           <SVMonogram size="sm" variant="outline" />
           <p
-            className={`mt-4 text-2xl text-gold-champagne ${
+            className={`mt-4 text-2xl sm:text-3xl text-gold-champagne ${
               isHi ? "font-hindi-display" : "font-serif-regal font-bold tracking-wide"
             }`}
           >
             || {isHi ? `${COUPLE.eventTitleHi} · 19 जनवरी 2027` : `${COUPLE.eventTitleEn} · 19 January 2027`} ||
           </p>
           <p
-            className={`mt-1 text-cream/80 text-base ${
+            className={`mt-2 text-cream/85 text-lg ${
               isHi ? "font-hindi" : "font-serif-regal italic"
             }`}
           >

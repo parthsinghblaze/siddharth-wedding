@@ -95,8 +95,8 @@ export function FamilySection({ lang }: { lang: LangMode }) {
                   <p
                     className={
                       isHi
-                        ? "font-hindi text-[16px] text-espresso leading-snug"
-                        : "font-body text-sm text-espresso font-medium leading-snug"
+                        ? "font-hindi text-lg text-espresso leading-snug"
+                        : "font-body text-base text-espresso font-medium leading-snug"
                     }
                   >
                     {isHi ? person.hi : person.en}
@@ -132,8 +132,8 @@ export function FamilySection({ lang }: { lang: LangMode }) {
               <p
                 className={
                   isHi
-                    ? "font-hindi text-xl sm:text-2xl text-espresso leading-relaxed"
-                    : "font-serif-regal text-xl sm:text-2xl font-semibold text-crimson leading-snug"
+                    ? "font-hindi text-2xl sm:text-[1.75rem] text-espresso leading-relaxed"
+                    : "font-serif-regal text-2xl sm:text-[1.75rem] font-semibold text-crimson leading-snug"
                 }
               >
                 {isHi ? VINIT.mainHi : VINIT.mainEn}
@@ -152,8 +152,8 @@ export function FamilySection({ lang }: { lang: LangMode }) {
               <p
                 className={`text-vermilion font-semibold ${
                   isHi
-                    ? "font-hindi text-sm tracking-wide"
-                    : "text-[10px] font-sans uppercase tracking-[0.24em]"
+                    ? "font-hindi text-base tracking-wide"
+                    : "text-xs font-sans uppercase tracking-[0.22em]"
                 }`}
               >
                 {isHi ? VINIT.senderLabelHi : VINIT.senderLabelEn}
@@ -161,8 +161,8 @@ export function FamilySection({ lang }: { lang: LangMode }) {
               <p
                 className={`mt-2 ${
                   isHi
-                    ? "font-hindi text-lg text-espresso"
-                    : "font-body text-sm sm:text-base text-espresso font-medium"
+                    ? "font-hindi text-xl text-espresso"
+                    : "font-body text-base sm:text-lg text-espresso font-medium"
                 }`}
               >
                 {isHi ? VINIT.senderHi : VINIT.senderEn}
@@ -226,8 +226,8 @@ export function FamilySection({ lang }: { lang: LangMode }) {
                   <span
                     className={
                       isHi
-                        ? "font-hindi text-base font-medium leading-none"
-                        : "font-sans text-xs sm:text-sm font-semibold leading-none"
+                        ? "font-hindi text-lg font-medium leading-none"
+                        : "font-sans text-sm sm:text-base font-semibold leading-none"
                     }
                   >
                     {kid}

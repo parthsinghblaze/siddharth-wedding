@@ -115,7 +115,7 @@ export function WeddingHandsLoader({ lang, onComplete }: WeddingHandsLoaderProps
             animate={{ opacity: 0.95, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
             className={`mb-7 text-[#F2D588] tracking-wide ${
-              isHi ? "font-hindi text-base sm:text-lg" : "font-serif-regal italic text-lg sm:text-xl"
+              isHi ? "font-hindi text-lg sm:text-xl" : "font-serif-regal italic text-xl sm:text-2xl"
             }`}
           >
             {isHi ? "|| श्री गणेशाय नमः ||" : "|| Shri Ganeshaya Namah ||"}
@@ -269,17 +269,17 @@ export function WeddingHandsLoader({ lang, onComplete }: WeddingHandsLoaderProps
             <p
               className={`text-[#FFF4DE] ${
                 isHi
-                  ? "font-hindi-display text-2xl sm:text-3xl tracking-wide"
-                  : "font-display text-xl sm:text-2xl font-bold tracking-[0.05em]"
+                  ? "font-hindi-display text-3xl sm:text-4xl tracking-wide"
+                  : "font-display text-2xl sm:text-3xl font-bold tracking-[0.04em]"
               }`}
             >
               {isHi ? "सिद्धार्थ एवं वर्तिका" : "Siddharth & Vartika"}
             </p>
             <p
-              className={`mt-1.5 text-[#E8C974] ${
+              className={`mt-2 text-[#E8C974] ${
                 isHi
-                  ? "font-hindi text-sm tracking-wide"
-                  : "font-sans text-[11px] uppercase tracking-[0.26em]"
+                  ? "font-hindi text-base sm:text-lg tracking-wide"
+                  : "font-sans text-xs sm:text-sm uppercase tracking-[0.22em]"
               }`}
             >
               {isHi ? "शुभ विवाह · 19 जनवरी 2027" : "Two Hearts · One Eternal Promise"}
