@@ -79,7 +79,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="hi-IN"
+      lang="en"
       className={`${cinzelDecorative.variable} ${cormorantGaramond.variable} ${tiroDevanagariHindi.variable} ${rozhaOne.variable} ${lora.variable} ${plusJakartaSans.variable}`}
     >
       <body className="min-h-screen bg-ivory text-espresso antialiased selection:bg-crimson selection:text-gold-champagne">

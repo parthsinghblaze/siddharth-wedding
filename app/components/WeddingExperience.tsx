@@ -24,7 +24,7 @@ const LANG_OPTIONS: { id: LangMode; label: string }[] = [
 export function WeddingExperience() {
   const [loaderDone, setLoaderDone] = useState(false);
   const [curtainOpen, setCurtainOpen] = useState(false);
-  const [lang, setLang] = useState<LangMode>("hi");
+  const [lang, setLang] = useState<LangMode>("en");
   const audioRef = useRef<AmbientAudioHandle | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
 
