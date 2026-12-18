@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { MotionConfig } from "motion/react";
 import Lenis from "lenis";
 import type { LangMode } from "../data/weddingData";
+import { WeddingHandsLoader } from "./WeddingHandsLoader";
 import { OpeningCurtain } from "./OpeningCurtain";
 import { HeroSection } from "./HeroSection";
 import { InvitationSection } from "./InvitationSection";
@@ -21,6 +22,7 @@ const LANG_OPTIONS: { id: LangMode; label: string }[] = [
 ];
 
 export function WeddingExperience() {
+  const [loaderDone, setLoaderDone] = useState(false);
   const [curtainOpen, setCurtainOpen] = useState(false);
   const [lang, setLang] = useState<LangMode>("hi");
   const audioRef = useRef<AmbientAudioHandle | null>(null);
@@ -63,6 +65,10 @@ export function WeddingExperience() {
     }
   }, [curtainOpen]);
 
+  const handleLoaderComplete = useCallback(() => {
+    setLoaderDone(true);
+  }, []);
+
   const handleOpenCurtain = () => {
     setCurtainOpen(true);
     // Start subtle instrumental ambience on user gesture (can be muted anytime)
@@ -82,6 +88,14 @@ export function WeddingExperience() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen w-full overflow-x-clip">
+        {/* Groom & Bride hands joining loading animation on initial load */}
+        {!loaderDone && (
+          <WeddingHandsLoader
+            lang={lang}
+            onComplete={handleLoaderComplete}
+          />
+        )}
+
         {/* Opening maroon velvet gate curtain */}
         <OpeningCurtain
           isOpen={curtainOpen}

@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import confetti from "canvas-confetti";
 import { COUPLE, INVOCATIONS, type LangMode } from "../data/weddingData";
-import { CornerFlourish, GaneshaIcon, SVMonogram } from "./Ornaments";
+import { CornerFlourish, GaneshaIcon, LotusDivider, SVMonogram } from "./Ornaments";
 
 interface OpeningCurtainProps {
   isOpen: boolean;
@@ -26,14 +26,14 @@ export function OpeningCurtain({
     if (opening || isOpen) return;
     setOpening(true);
 
-    // Subtle royal burst of gold, champagne, marigold & crimson petals
+    // Subtle royal shower of gold, champagne, marigold & crimson petals
     try {
-      const palette = ["#C89B3C", "#E6CA85", "#E07A16", "#9B1B30", "#F5E6C8"];
+      const palette = ["#C89B3C", "#F2D588", "#E07A16", "#9B1B30", "#FFF4DE"];
       confetti({
         particleCount: 55,
-        spread: 82,
+        spread: 84,
         startVelocity: 28,
-        gravity: 0.65,
+        gravity: 0.62,
         ticks: 220,
         origin: { x: 0.5, y: 0.52 },
         colors: palette,
@@ -45,8 +45,8 @@ export function OpeningCurtain({
           angle: 60,
           spread: 55,
           startVelocity: 24,
-          gravity: 0.6,
-          origin: { x: 0.12, y: 0.65 },
+          gravity: 0.58,
+          origin: { x: 0.14, y: 0.66 },
           colors: palette,
           scalar: 0.85,
         });
@@ -55,12 +55,12 @@ export function OpeningCurtain({
           angle: 120,
           spread: 55,
           startVelocity: 24,
-          gravity: 0.6,
-          origin: { x: 0.88, y: 0.65 },
+          gravity: 0.58,
+          origin: { x: 0.86, y: 0.66 },
           colors: palette,
           scalar: 0.85,
         });
-      }, 280);
+      }, 260);
     } catch {
       // Ignore if canvas unavailable
     }
@@ -78,185 +78,202 @@ export function OpeningCurtain({
           exit={{ opacity: 0, transition: { duration: 0.6, delay: 1.15 } }}
           aria-modal="true"
           role="dialog"
-          aria-label="Open Wedding Invitation"
+          aria-label={isHi ? "विवाह निमंत्रण खोलें" : "Open Wedding Invitation"}
         >
-          {/* Left velvet gate door */}
+          {/* Left royal wine-velvet door — smooth, cohesive gradient (no clashing stripes) */}
           <motion.div
-            className="relative w-1/2 h-full velvet-panel-left border-r border-gold/55 shadow-[inset_-12px_0_32px_rgba(0,0,0,0.45)]"
+            className="relative w-1/2 h-full border-r border-[#DFB962]/45 shadow-[inset_-18px_0_42px_rgba(0,0,0,0.45)]"
+            style={{
+              background:
+                "radial-gradient(circle at 100% 50%, rgba(122, 18, 40, 0.58) 0%, transparent 58%), linear-gradient(160deg, #2B030C 0%, #4C0716 48%, #2E030D 100%)",
+            }}
             animate={opening ? { x: "-100%" } : { x: "0%" }}
             exit={{ x: "-100%" }}
             transition={{ duration: 1.45, ease: [0.76, 0, 0.24, 1] }}
           >
-            <div className="absolute inset-3 sm:inset-6 border-y border-l border-gold/30 pointer-events-none" />
+            <div className="absolute inset-3 sm:inset-6 border-y border-l border-[#DFB962]/28 pointer-events-none" />
             <CornerFlourish
               position="tl"
-              className="absolute top-3 left-3 sm:top-6 sm:left-6 w-12 h-12 sm:w-20 sm:h-20 opacity-75"
-              color="#E6CA85"
+              className="absolute top-3 left-3 sm:top-6 sm:left-6 w-12 h-12 sm:w-20 sm:h-20 opacity-80"
+              color="#E8C974"
             />
             <CornerFlourish
               position="bl"
-              className="absolute bottom-3 left-3 sm:bottom-6 sm:left-6 w-12 h-12 sm:w-20 sm:h-20 opacity-75"
-              color="#E6CA85"
-            />
-            {/* Intricate vertical seam trim */}
-            <div
-              className="absolute right-0 top-0 bottom-0 w-1.5 opacity-60"
-              style={{
-                background:
-                  "repeating-linear-gradient(180deg, #E6CA85 0px, #E6CA85 6px, transparent 6px, transparent 14px)",
-              }}
+              className="absolute bottom-3 left-3 sm:bottom-6 sm:left-6 w-12 h-12 sm:w-20 sm:h-20 opacity-80"
+              color="#E8C974"
             />
           </motion.div>
 
-          {/* Right velvet gate door */}
+          {/* Right royal wine-velvet door */}
           <motion.div
-            className="relative w-1/2 h-full velvet-panel-right border-l border-gold/55 shadow-[inset_12px_0_32px_rgba(0,0,0,0.45)]"
+            className="relative w-1/2 h-full border-l border-[#DFB962]/45 shadow-[inset_18px_0_42px_rgba(0,0,0,0.45)]"
+            style={{
+              background:
+                "radial-gradient(circle at 0% 50%, rgba(122, 18, 40, 0.58) 0%, transparent 58%), linear-gradient(200deg, #2B030C 0%, #4C0716 48%, #2E030D 100%)",
+            }}
             animate={opening ? { x: "100%" } : { x: "0%" }}
             exit={{ x: "100%" }}
             transition={{ duration: 1.45, ease: [0.76, 0, 0.24, 1] }}
           >
-            <div className="absolute inset-3 sm:inset-6 border-y border-r border-gold/30 pointer-events-none" />
+            <div className="absolute inset-3 sm:inset-6 border-y border-r border-[#DFB962]/28 pointer-events-none" />
             <CornerFlourish
               position="tr"
-              className="absolute top-3 right-3 sm:top-6 sm:right-6 w-12 h-12 sm:w-20 sm:h-20 opacity-75"
-              color="#E6CA85"
+              className="absolute top-3 right-3 sm:top-6 sm:right-6 w-12 h-12 sm:w-20 sm:h-20 opacity-80"
+              color="#E8C974"
             />
             <CornerFlourish
               position="br"
-              className="absolute bottom-3 right-3 sm:bottom-6 sm:right-6 w-12 h-12 sm:w-20 sm:h-20 opacity-75"
-              color="#E6CA85"
-            />
-            <div
-              className="absolute left-0 top-0 bottom-0 w-1.5 opacity-60"
-              style={{
-                background:
-                  "repeating-linear-gradient(180deg, #E6CA85 0px, #E6CA85 6px, transparent 6px, transparent 14px)",
-              }}
+              className="absolute bottom-3 right-3 sm:bottom-6 sm:right-6 w-12 h-12 sm:w-20 sm:h-20 opacity-80"
+              color="#E8C974"
             />
           </motion.div>
 
-          {/* Centered Invitation Seal & CTA floating over seam */}
+          {/* Clean top-right language switcher tucked away from the hero plaque */}
           <motion.div
-            className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center pointer-events-none"
+            className="fixed top-5 right-5 z-20"
+            animate={opening ? { opacity: 0 } : { opacity: 1 }}
+            transition={{ duration: 0.35 }}
+          >
+            <div
+              className="inline-flex items-center p-1 rounded-full bg-[#24020A]/85 border border-[#DFB962]/55 shadow-lg"
+              role="group"
+              aria-label="Choose invitation language"
+            >
+              <button
+                type="button"
+                onClick={() => onLangChange("hi")}
+                className={`px-3.5 py-1 rounded-full font-hindi text-xs transition-all cursor-pointer ${
+                  isHi
+                    ? "bg-gradient-to-r from-[#C89B3C] via-[#F2D588] to-[#C89B3C] text-[#2B030C] font-semibold"
+                    : "text-[#FFF4DE]/80 hover:text-[#F2D588]"
+                }`}
+              >
+                हिन्दी
+              </button>
+              <button
+                type="button"
+                onClick={() => onLangChange("en")}
+                className={`px-3.5 py-1 rounded-full font-sans text-[11px] font-semibold transition-all cursor-pointer ${
+                  !isHi
+                    ? "bg-gradient-to-r from-[#C89B3C] via-[#F2D588] to-[#C89B3C] text-[#2B030C]"
+                    : "text-[#FFF4DE]/80 hover:text-[#F2D588]"
+                }`}
+              >
+                EN
+              </button>
+            </div>
+          </motion.div>
+
+          {/* Centered Sanctuary Arch Plaque — calm dark velvet backing so every word pops */}
+          <motion.div
+            className="absolute inset-0 flex items-center justify-center px-5 py-12 pointer-events-none"
             animate={
               opening
-                ? { opacity: 0, scale: 1.08, filter: "blur(6px)" }
+                ? { opacity: 0, scale: 1.06, filter: "blur(5px)" }
                 : { opacity: 1, scale: 1, filter: "blur(0px)" }
             }
-            exit={{ opacity: 0, scale: 1.08, filter: "blur(6px)" }}
-            transition={{ duration: 0.75, ease: [0.4, 0, 0.2, 1] }}
+            exit={{ opacity: 0, scale: 1.06, filter: "blur(5px)" }}
+            transition={{ duration: 0.72, ease: [0.4, 0, 0.2, 1] }}
           >
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.1, delay: 0.1 }}
-              className="flex flex-col items-center"
+            <div
+              className="pointer-events-auto relative w-full max-w-[390px] sm:max-w-[430px] arch-card px-7 pt-11 pb-9 sm:px-10 sm:pt-13 sm:pb-11 text-center border border-[#DFB962]/65 shadow-[0_28px_80px_rgba(0,0,0,0.68),0_0_48px_rgba(200,155,60,0.16)]"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(62, 8, 20, 0.96) 0%, rgba(44, 5, 14, 0.97) 60%, rgba(32, 3, 10, 0.98) 100%)",
+              }}
             >
-              {/* Language switcher on cover */}
+              {/* Inner hairline gold arch frame */}
               <div
-                className="pointer-events-auto mb-5 inline-flex items-center p-1 rounded-full bg-crimson-deep/80 border border-gold/50 shadow-md"
-                role="group"
-                aria-label="Choose invitation language"
-              >
+                className="pointer-events-none absolute inset-2.5 arch-card border border-[#F2D588]/28"
+                aria-hidden="true"
+              />
+
+              <div className="relative z-10 flex flex-col items-center">
+                {/* Ganesha emblem + single-language invocation */}
+                <GaneshaIcon className="w-12 h-12 sm:w-14 sm:h-14 drop-shadow-[0_4px_16px_rgba(242,213,136,0.3)]" />
+                <p
+                  className={`mt-2 text-[#F2D588] tracking-wide ${
+                    isHi ? "font-hindi text-sm sm:text-base" : "font-serif-regal italic text-base sm:text-lg"
+                  }`}
+                >
+                  {isHi ? INVOCATIONS.ganeshaHi : INVOCATIONS.ganeshaEn}
+                </p>
+
+                {/* Cohesive SV gold wax-seal trigger */}
                 <button
                   type="button"
-                  onClick={() => onLangChange("hi")}
-                  className={`px-3.5 py-1 rounded-full font-hindi text-xs font-medium transition-all cursor-pointer ${
+                  onClick={handleOpen}
+                  className="mt-5 group relative rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F2D588] focus-visible:ring-offset-4 focus-visible:ring-offset-[#2B030C] transition-transform duration-500 hover:scale-105 cursor-pointer"
+                  aria-label={isHi ? "निमंत्रण खोलने के लिए मुहर दबाएँ" : "Tap seal to open wedding invitation"}
+                >
+                  <span
+                    className="absolute -inset-2.5 rounded-full border border-[#F2D588]/38 opacity-75 animate-pulse"
+                    style={{ animationDuration: "3.2s" }}
+                  />
+                  <SVMonogram
+                    size="md"
+                    variant="seal"
+                    className="shadow-[0_14px_38px_rgba(0,0,0,0.6),0_0_28px_rgba(223,185,98,0.28)]"
+                  />
+                </button>
+
+                <LotusDivider variant="light" className="my-5 max-w-[240px]" />
+
+                {/* Harmonious high-contrast Warm Ivory + Champagne Gold Typography */}
+                {isHi ? (
+                  <>
+                    <p className="font-hindi text-[#F2D588] text-sm sm:text-base tracking-wide">
+                      {COUPLE.eventTitleHi}
+                    </p>
+                    <h1 className="mt-1.5 font-hindi-display text-[#FFF4DE] text-3xl sm:text-[2.6rem] leading-[1.2] tracking-wide drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
+                      सिद्धार्थ <span className="text-[#E8C974] mx-1 font-hindi text-2xl">एवं</span> वर्तिका
+                    </h1>
+                    <p className="mt-2.5 font-hindi text-sm sm:text-base text-[#FFEED2]/82">
+                      {COUPLE.dateHi} · {COUPLE.cityHi}
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="font-sans text-[11px] uppercase tracking-[0.28em] text-[#F2D588]">
+                      {COUPLE.eventTitleEn}
+                    </p>
+                    <h1 className="mt-2 font-display text-[#FFF4DE] text-[1.8rem] sm:text-[2.25rem] font-bold leading-[1.2] tracking-[0.04em] drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
+                      Siddharth
+                      <span className="block font-serif-regal italic font-normal text-[#E8C974] text-2xl my-0.5">
+                        &amp;
+                      </span>
+                      Vartika
+                    </h1>
+                    <p className="mt-2.5 font-sans text-[11px] uppercase tracking-[0.22em] text-[#FFEED2]/82">
+                      {COUPLE.dateEn} · {COUPLE.cityEn}
+                    </p>
+                  </>
+                )}
+
+                {/* Solid Champagne-Gold CTA with crisp wine-maroon ink */}
+                <button
+                  type="button"
+                  onClick={handleOpen}
+                  className={`mt-7 inline-flex items-center justify-center px-9 py-3.5 rounded-full bg-gradient-to-r from-[#C99B3B] via-[#F4D98D] to-[#C99B3B] text-[#2B030C] border border-[#FFF2CA]/70 shadow-[0_12px_30px_rgba(0,0,0,0.5),0_0_24px_rgba(223,185,98,0.22)] transition-all duration-400 hover:brightness-110 hover:scale-[1.03] cursor-pointer ${
                     isHi
-                      ? "bg-gradient-to-r from-gold-deep via-gold to-gold-deep text-crimson-deep font-semibold"
-                      : "text-cream/80 hover:text-gold-champagne"
+                      ? "font-hindi text-base font-bold tracking-wide"
+                      : "font-sans text-xs font-bold uppercase tracking-[0.22em]"
                   }`}
                 >
-                  हिन्दी
+                  {isHi ? "निमंत्रण खोलें" : "Open Invitation"}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => onLangChange("en")}
-                  className={`px-3.5 py-1 rounded-full font-sans text-[11px] font-semibold transition-all cursor-pointer ${
-                    !isHi
-                      ? "bg-gradient-to-r from-gold-deep via-gold to-gold-deep text-crimson-deep"
-                      : "text-cream/80 hover:text-gold-champagne"
+
+                <p
+                  className={`mt-3.5 text-[#FFEED2]/60 ${
+                    isHi ? "font-hindi text-xs" : "font-sans text-[11px] tracking-wide"
                   }`}
                 >
-                  EN
-                </button>
+                  {isHi
+                    ? "मधुर संगीत के साथ पत्रिका खोलने हेतु क्लिक करें"
+                    : "Tap to enter with soft instrumental ambience"}
+                </p>
               </div>
-
-              <GaneshaIcon className="w-12 h-12 sm:w-14 sm:h-14 mb-2 drop-shadow-[0_4px_18px_rgba(200,155,60,0.4)]" />
-              <p
-                className={`text-gold-champagne text-sm sm:text-base tracking-wide mb-3 ${
-                  isHi ? "font-hindi" : "font-serif-regal italic"
-                }`}
-              >
-                {isHi ? INVOCATIONS.ganeshaHi : INVOCATIONS.ganeshaEn}
-              </p>
-
-              {/* Royal wax seal trigger */}
-              <button
-                type="button"
-                onClick={handleOpen}
-                className="pointer-events-auto group relative rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-champagne focus-visible:ring-offset-4 focus-visible:ring-offset-crimson-deep transition-transform duration-700 hover:scale-105 cursor-pointer"
-                aria-label={isHi ? "निमंत्रण खोलने के लिए मुहर दबाएँ" : "Tap seal to open wedding invitation"}
-              >
-                <span
-                  className="absolute -inset-3 rounded-full border border-gold/40 opacity-70 animate-pulse"
-                  style={{ animationDuration: "3s" }}
-                />
-                <SVMonogram
-                  size="lg"
-                  variant="seal"
-                  className="shadow-[0_18px_50px_rgba(0,0,0,0.65),0_0_40px_rgba(200,155,60,0.3)]"
-                />
-              </button>
-
-              {isHi ? (
-                <>
-                  <p className="mt-6 font-hindi-display text-cream text-2xl sm:text-3xl tracking-wide drop-shadow">
-                    {COUPLE.eventTitleHi}
-                  </p>
-                  <h1 className="mt-1 font-hindi-display text-gold-foil text-3xl sm:text-5xl tracking-wide leading-snug">
-                    सिद्धार्थ एवं वर्तिका
-                  </h1>
-                  <p className="mt-2 font-hindi text-sm sm:text-base text-cream/85">
-                    {COUPLE.dateHi} · {COUPLE.cityHi}
-                  </p>
-                </>
-              ) : (
-                <>
-                  <p className="mt-6 font-serif-regal italic text-cream text-2xl sm:text-3xl tracking-wide drop-shadow">
-                    {COUPLE.eventTitleEn}
-                  </p>
-                  <h1 className="mt-1 font-display text-gold-foil text-2xl sm:text-4xl font-bold tracking-[0.06em]">
-                    Siddharth &amp; Vartika
-                  </h1>
-                  <p className="mt-2 font-sans text-[11px] sm:text-xs uppercase tracking-[0.26em] text-cream/80">
-                    {COUPLE.dateEn} · {COUPLE.cityEn}
-                  </p>
-                </>
-              )}
-
-              <button
-                type="button"
-                onClick={handleOpen}
-                className={`pointer-events-auto mt-8 inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-gold-champagne/80 bg-gradient-to-r from-gold-deep via-gold to-gold-deep text-crimson-deep shadow-[0_12px_32px_rgba(0,0,0,0.5)] transition-all duration-500 hover:brightness-110 hover:shadow-[0_14px_36px_rgba(200,155,60,0.35)] cursor-pointer ${
-                  isHi
-                    ? "font-hindi text-base font-semibold tracking-wide"
-                    : "font-sans text-xs sm:text-sm font-semibold uppercase tracking-[0.22em]"
-                }`}
-              >
-                <span>{isHi ? "निमंत्रण खोलें" : "Open Invitation"}</span>
-              </button>
-
-              <p
-                className={`mt-4 text-cream/65 tracking-wide ${
-                  isHi ? "font-hindi text-xs sm:text-sm" : "font-sans text-[11px]"
-                }`}
-              >
-                {isHi
-                  ? "मधुर संगीत के साथ पत्रिका खोलने हेतु मुहर पर स्पर्श करें"
-                  : "Tap seal to open with soft instrumental ambience"}
-              </p>
-            </motion.div>
+            </div>
           </motion.div>
         </motion.div>
       )}
