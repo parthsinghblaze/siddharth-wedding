@@ -12,8 +12,7 @@ import {
 import { CornerFlourish, LotusDivider, MandalaWatermark } from "./Ornaments";
 
 export function FamilySection({ lang }: { lang: LangMode }) {
-  const showHi = lang === "both" || lang === "hi";
-  const showEn = lang === "both" || lang === "en";
+  const isHi = lang === "hi";
 
   return (
     <section
@@ -35,18 +34,23 @@ export function FamilySection({ lang }: { lang: LangMode }) {
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="text-center max-w-2xl mx-auto"
         >
-          <p className="font-sans text-[11px] uppercase tracking-[0.28em] text-vermilion font-semibold">
-            {showHi && !showEn ? "स्नेह एवं आशीर्वाद" : "Family & Blessings"}
+          <p
+            className={`text-vermilion font-semibold ${
+              isHi
+                ? "font-hindi text-sm tracking-wide"
+                : "font-sans text-[11px] uppercase tracking-[0.28em]"
+            }`}
+          >
+            {isHi ? "स्नेह एवं आशीर्वाद" : "Family & Blessings"}
           </p>
-          {showHi && (
+          {isHi ? (
             <h2 className="mt-2 font-hindi-display text-3xl sm:text-5xl text-crimson">
               दर्शनाभिलाषी एवं विनीत
             </h2>
-          )}
-          {showEn && (
-            <p className="mt-1 font-display text-lg sm:text-2xl text-gold-deep tracking-[0.05em]">
-              Darshanabhilashi &amp; Vinit
-            </p>
+          ) : (
+            <h2 className="mt-2 font-display text-2xl sm:text-4xl text-crimson font-bold tracking-[0.05em]">
+              Family &amp; Hosts
+            </h2>
           )}
           <LotusDivider variant="gold" className="mt-5" />
         </motion.div>
@@ -65,15 +69,19 @@ export function FamilySection({ lang }: { lang: LangMode }) {
             <CornerFlourish position="br" className="absolute bottom-2 right-2 w-9 h-9 opacity-75" />
 
             <div className="text-center mb-6">
-              {showHi && (
+              {isHi ? (
                 <h3 className="font-hindi-display text-2xl sm:text-3xl text-crimson">
                   दर्शनाभिलाषी
                 </h3>
-              )}
-              {showEn && (
-                <p className="font-serif-regal italic text-base text-gold-deep font-semibold">
-                  Looking Forward to Welcome You
-                </p>
+              ) : (
+                <>
+                  <h3 className="font-serif-regal text-2xl sm:text-3xl font-bold text-crimson">
+                    Darshanabhilashi
+                  </h3>
+                  <p className="font-serif-regal italic text-sm text-gold-deep font-semibold mt-0.5">
+                    Looking Forward to Welcome You
+                  </p>
+                </>
               )}
               <div className="w-16 h-px bg-gold/60 mx-auto mt-3" />
             </div>
@@ -84,22 +92,15 @@ export function FamilySection({ lang }: { lang: LangMode }) {
                   key={person.en}
                   className="py-1.5 border-b border-gold/20 last:border-b-0 sm:[&:nth-last-child(2)]:border-b-0"
                 >
-                  {showHi && (
-                    <p className="font-hindi text-[16px] text-espresso leading-snug">
-                      {person.hi}
-                    </p>
-                  )}
-                  {showEn && (
-                    <p
-                      className={`${
-                        showHi
-                          ? "font-sans text-[11px] text-espresso-muted"
-                          : "font-body text-sm text-espresso font-medium"
-                      }`}
-                    >
-                      {person.en}
-                    </p>
-                  )}
+                  <p
+                    className={
+                      isHi
+                        ? "font-hindi text-[16px] text-espresso leading-snug"
+                        : "font-body text-sm text-espresso font-medium leading-snug"
+                    }
+                  >
+                    {isHi ? person.hi : person.en}
+                  </p>
                 </li>
               ))}
             </ul>
@@ -117,28 +118,26 @@ export function FamilySection({ lang }: { lang: LangMode }) {
             <CornerFlourish position="bl" className="absolute bottom-2 left-2 w-9 h-9 opacity-75" />
 
             <div className="text-center">
-              {showHi && (
+              {isHi ? (
                 <h3 className="font-hindi-display text-2xl sm:text-3xl text-crimson">
                   {VINIT.titleHi}
                 </h3>
-              )}
-              {showEn && (
-                <p className="font-serif-regal italic text-base text-gold-deep font-semibold">
+              ) : (
+                <h3 className="font-serif-regal text-2xl sm:text-3xl font-bold text-crimson">
                   {VINIT.titleEn}
-                </p>
+                </h3>
               )}
               <div className="w-16 h-px bg-gold/60 mx-auto mt-3 mb-6" />
 
-              {showHi && (
-                <p className="font-hindi text-xl sm:text-2xl text-espresso leading-relaxed">
-                  {VINIT.mainHi}
-                </p>
-              )}
-              {showEn && (
-                <p className="mt-2 font-serif-regal text-lg sm:text-xl font-semibold text-crimson leading-snug">
-                  {VINIT.mainEn}
-                </p>
-              )}
+              <p
+                className={
+                  isHi
+                    ? "font-hindi text-xl sm:text-2xl text-espresso leading-relaxed"
+                    : "font-serif-regal text-xl sm:text-2xl font-semibold text-crimson leading-snug"
+                }
+              >
+                {isHi ? VINIT.mainHi : VINIT.mainEn}
+              </p>
             </div>
 
             {/* Subtle horizontal separator */}
@@ -150,23 +149,24 @@ export function FamilySection({ lang }: { lang: LangMode }) {
 
             {/* Sender (प्रेषक) */}
             <div className="rounded-xl bg-ivory/90 border border-gold/45 p-5 text-center">
-              <p className="text-[10px] font-sans uppercase tracking-[0.24em] text-vermilion font-semibold">
-                {showHi && !showEn
-                  ? VINIT.senderLabelHi
-                  : showEn && !showHi
-                    ? VINIT.senderLabelEn
-                    : `${VINIT.senderLabelHi} / ${VINIT.senderLabelEn}`}
+              <p
+                className={`text-vermilion font-semibold ${
+                  isHi
+                    ? "font-hindi text-sm tracking-wide"
+                    : "text-[10px] font-sans uppercase tracking-[0.24em]"
+                }`}
+              >
+                {isHi ? VINIT.senderLabelHi : VINIT.senderLabelEn}
               </p>
-              {showHi && (
-                <p className="mt-2 font-hindi text-lg text-espresso">
-                  {VINIT.senderHi}
-                </p>
-              )}
-              {showEn && (
-                <p className="mt-1 font-body text-sm text-espresso-muted">
-                  {VINIT.senderEn}
-                </p>
-              )}
+              <p
+                className={`mt-2 ${
+                  isHi
+                    ? "font-hindi text-lg text-espresso"
+                    : "font-body text-sm sm:text-base text-espresso font-medium"
+                }`}
+              >
+                {isHi ? VINIT.senderHi : VINIT.senderEn}
+              </p>
             </div>
           </motion.div>
         </div>
@@ -191,49 +191,49 @@ export function FamilySection({ lang }: { lang: LangMode }) {
               color="#E07A16"
             />
 
-            <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-saffron/15 border border-saffron/45 text-saffron text-[11px] font-sans uppercase tracking-[0.2em] font-semibold mb-3">
+            <div
+              className={`inline-flex items-center gap-2 px-4 py-1 rounded-full bg-saffron/15 border border-saffron/45 text-saffron font-semibold mb-3 ${
+                isHi
+                  ? "font-hindi text-sm"
+                  : "text-[11px] font-sans uppercase tracking-[0.2em]"
+              }`}
+            >
               <Music className="w-3.5 h-3.5" />
-              <span>{showHi && !showEn ? BAL_AGRAH.titleHi : BAL_AGRAH.titleEn}</span>
+              <span>{isHi ? BAL_AGRAH.titleHi : BAL_AGRAH.titleEn}</span>
               <Sparkles className="w-3.5 h-3.5" />
             </div>
 
-            {showHi && (
+            {isHi ? (
               <div className="mt-2 font-hindi-display text-2xl sm:text-3xl text-crimson leading-snug space-y-1">
                 {BAL_AGRAH.verseHi.map((line) => (
                   <p key={line}>{line}</p>
                 ))}
               </div>
-            )}
-            {showEn && (
-              <p className="mt-3 font-serif-regal italic text-base sm:text-lg text-espresso-muted max-w-xl mx-auto">
+            ) : (
+              <p className="mt-3 font-serif-regal italic text-xl sm:text-2xl text-crimson max-w-xl mx-auto leading-snug">
                 “{BAL_AGRAH.verseEn}”
               </p>
             )}
 
             {/* Kids name badges */}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-              {BAL_AGRAH.kidsHi.map((kidHi, idx) => (
+              {(isHi ? BAL_AGRAH.kidsHi : BAL_AGRAH.kidsEn).map((kid) => (
+                <span
+                  key={kid}
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/80 border border-gold/65 shadow-xs text-crimson"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-saffron" aria-hidden="true" />
                   <span
-                    key={kidHi}
-                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/80 border border-gold/65 shadow-xs text-crimson"
+                    className={
+                      isHi
+                        ? "font-hindi text-base font-medium leading-none"
+                        : "font-sans text-xs sm:text-sm font-semibold leading-none"
+                    }
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-saffron" aria-hidden="true" />
-                    {showHi && (
-                      <span className="font-hindi text-base font-medium leading-none">
-                        {kidHi}
-                      </span>
-                    )}
-                    {showEn && (
-                      <span
-                        className={`font-sans text-xs font-semibold text-espresso-muted ${
-                          showHi ? "border-l border-gold/40 pl-1.5" : ""
-                        }`}
-                      >
-                        {BAL_AGRAH.kidsEn[idx]}
-                      </span>
-                    )}
+                    {kid}
                   </span>
-                ))}
+                </span>
+              ))}
             </div>
           </div>
         </motion.div>

@@ -16,14 +16,13 @@ import {
 } from "./AmbientAudioButton";
 
 const LANG_OPTIONS: { id: LangMode; label: string }[] = [
-  { id: "both", label: "Both" },
   { id: "hi", label: "हिन्दी" },
   { id: "en", label: "EN" },
 ];
 
 export function WeddingExperience() {
   const [curtainOpen, setCurtainOpen] = useState(false);
-  const [lang, setLang] = useState<LangMode>("both");
+  const [lang, setLang] = useState<LangMode>("hi");
   const audioRef = useRef<AmbientAudioHandle | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
 
@@ -84,9 +83,14 @@ export function WeddingExperience() {
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen w-full overflow-x-clip">
         {/* Opening maroon velvet gate curtain */}
-        <OpeningCurtain isOpen={curtainOpen} onOpen={handleOpenCurtain} />
+        <OpeningCurtain
+          isOpen={curtainOpen}
+          onOpen={handleOpenCurtain}
+          lang={lang}
+          onLangChange={setLang}
+        />
 
-        {/* Discreet floating language switcher (Both / हिन्दी / EN) */}
+        {/* Discreet floating language switcher (हिन्दी / EN) */}
         {curtainOpen && (
           <div
             className="fixed top-4 right-4 z-40 inline-flex items-center p-1 rounded-full bg-crimson-deep/85 border border-gold/55 shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-md"
@@ -100,7 +104,7 @@ export function WeddingExperience() {
                   key={opt.id}
                   type="button"
                   onClick={() => setLang(opt.id)}
-                  className={`px-3 py-1 rounded-full font-sans text-[11px] font-semibold transition-all duration-300 cursor-pointer ${
+                  className={`px-3.5 py-1 rounded-full font-sans text-[11px] font-semibold transition-all duration-300 cursor-pointer ${
                     active
                       ? "bg-gradient-to-r from-gold-deep via-gold to-gold-deep text-crimson-deep shadow-xs"
                       : "text-cream/80 hover:text-gold-champagne"

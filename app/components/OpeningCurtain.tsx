@@ -3,16 +3,24 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import confetti from "canvas-confetti";
-import { COUPLE, INVOCATIONS } from "../data/weddingData";
+import { COUPLE, INVOCATIONS, type LangMode } from "../data/weddingData";
 import { CornerFlourish, GaneshaIcon, SVMonogram } from "./Ornaments";
 
 interface OpeningCurtainProps {
   isOpen: boolean;
   onOpen: () => void;
+  lang: LangMode;
+  onLangChange: (lang: LangMode) => void;
 }
 
-export function OpeningCurtain({ isOpen, onOpen }: OpeningCurtainProps) {
+export function OpeningCurtain({
+  isOpen,
+  onOpen,
+  lang,
+  onLangChange,
+}: OpeningCurtainProps) {
   const [opening, setOpening] = useState(false);
+  const isHi = lang === "hi";
 
   const handleOpen = () => {
     if (opening || isOpen) return;
@@ -144,9 +152,43 @@ export function OpeningCurtain({ isOpen, onOpen }: OpeningCurtainProps) {
               transition={{ duration: 1.1, delay: 0.1 }}
               className="flex flex-col items-center"
             >
+              {/* Language switcher on cover */}
+              <div
+                className="pointer-events-auto mb-5 inline-flex items-center p-1 rounded-full bg-crimson-deep/80 border border-gold/50 shadow-md"
+                role="group"
+                aria-label="Choose invitation language"
+              >
+                <button
+                  type="button"
+                  onClick={() => onLangChange("hi")}
+                  className={`px-3.5 py-1 rounded-full font-hindi text-xs font-medium transition-all cursor-pointer ${
+                    isHi
+                      ? "bg-gradient-to-r from-gold-deep via-gold to-gold-deep text-crimson-deep font-semibold"
+                      : "text-cream/80 hover:text-gold-champagne"
+                  }`}
+                >
+                  हिन्दी
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onLangChange("en")}
+                  className={`px-3.5 py-1 rounded-full font-sans text-[11px] font-semibold transition-all cursor-pointer ${
+                    !isHi
+                      ? "bg-gradient-to-r from-gold-deep via-gold to-gold-deep text-crimson-deep"
+                      : "text-cream/80 hover:text-gold-champagne"
+                  }`}
+                >
+                  EN
+                </button>
+              </div>
+
               <GaneshaIcon className="w-12 h-12 sm:w-14 sm:h-14 mb-2 drop-shadow-[0_4px_18px_rgba(200,155,60,0.4)]" />
-              <p className="font-hindi text-gold-champagne text-sm sm:text-base tracking-wide mb-3">
-                {INVOCATIONS.ganeshaHi}
+              <p
+                className={`text-gold-champagne text-sm sm:text-base tracking-wide mb-3 ${
+                  isHi ? "font-hindi" : "font-serif-regal italic"
+                }`}
+              >
+                {isHi ? INVOCATIONS.ganeshaHi : INVOCATIONS.ganeshaEn}
               </p>
 
               {/* Royal wax seal trigger */}
@@ -154,7 +196,7 @@ export function OpeningCurtain({ isOpen, onOpen }: OpeningCurtainProps) {
                 type="button"
                 onClick={handleOpen}
                 className="pointer-events-auto group relative rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-champagne focus-visible:ring-offset-4 focus-visible:ring-offset-crimson-deep transition-transform duration-700 hover:scale-105 cursor-pointer"
-                aria-label="Tap seal to open wedding invitation"
+                aria-label={isHi ? "निमंत्रण खोलने के लिए मुहर दबाएँ" : "Tap seal to open wedding invitation"}
               >
                 <span
                   className="absolute -inset-3 rounded-full border border-gold/40 opacity-70 animate-pulse"
@@ -167,29 +209,52 @@ export function OpeningCurtain({ isOpen, onOpen }: OpeningCurtainProps) {
                 />
               </button>
 
-              <p className="mt-6 font-hindi-display text-cream text-2xl sm:text-3xl tracking-wide drop-shadow">
-                {COUPLE.eventTitleHi}
-              </p>
-              <h1 className="mt-1 font-display text-gold-foil text-2xl sm:text-4xl font-bold tracking-[0.06em]">
-                Siddharth &amp; Vartika
-              </h1>
-              <p className="mt-2 font-sans text-[11px] sm:text-xs uppercase tracking-[0.26em] text-cream/80">
-                {COUPLE.dateEn} · {COUPLE.cityEn}
-              </p>
+              {isHi ? (
+                <>
+                  <p className="mt-6 font-hindi-display text-cream text-2xl sm:text-3xl tracking-wide drop-shadow">
+                    {COUPLE.eventTitleHi}
+                  </p>
+                  <h1 className="mt-1 font-hindi-display text-gold-foil text-3xl sm:text-5xl tracking-wide leading-snug">
+                    सिद्धार्थ एवं वर्तिका
+                  </h1>
+                  <p className="mt-2 font-hindi text-sm sm:text-base text-cream/85">
+                    {COUPLE.dateHi} · {COUPLE.cityHi}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="mt-6 font-serif-regal italic text-cream text-2xl sm:text-3xl tracking-wide drop-shadow">
+                    {COUPLE.eventTitleEn}
+                  </p>
+                  <h1 className="mt-1 font-display text-gold-foil text-2xl sm:text-4xl font-bold tracking-[0.06em]">
+                    Siddharth &amp; Vartika
+                  </h1>
+                  <p className="mt-2 font-sans text-[11px] sm:text-xs uppercase tracking-[0.26em] text-cream/80">
+                    {COUPLE.dateEn} · {COUPLE.cityEn}
+                  </p>
+                </>
+              )}
 
               <button
                 type="button"
                 onClick={handleOpen}
-                className="pointer-events-auto mt-8 inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full border border-gold-champagne/80 bg-gradient-to-r from-gold-deep via-gold to-gold-deep text-crimson-deep font-sans text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] shadow-[0_12px_32px_rgba(0,0,0,0.5)] transition-all duration-500 hover:brightness-110 hover:shadow-[0_14px_36px_rgba(200,155,60,0.35)] cursor-pointer"
+                className={`pointer-events-auto mt-8 inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-gold-champagne/80 bg-gradient-to-r from-gold-deep via-gold to-gold-deep text-crimson-deep shadow-[0_12px_32px_rgba(0,0,0,0.5)] transition-all duration-500 hover:brightness-110 hover:shadow-[0_14px_36px_rgba(200,155,60,0.35)] cursor-pointer ${
+                  isHi
+                    ? "font-hindi text-base font-semibold tracking-wide"
+                    : "font-sans text-xs sm:text-sm font-semibold uppercase tracking-[0.22em]"
+                }`}
               >
-                <span>Open Invitation</span>
-                <span className="font-hindi normal-case tracking-normal text-sm border-l border-crimson-deep/30 pl-2.5">
-                  निमंत्रण खोलें
-                </span>
+                <span>{isHi ? "निमंत्रण खोलें" : "Open Invitation"}</span>
               </button>
 
-              <p className="mt-4 font-sans text-[11px] text-cream/60 tracking-wide">
-                Tap seal to open with soft instrumental ambience
+              <p
+                className={`mt-4 text-cream/65 tracking-wide ${
+                  isHi ? "font-hindi text-xs sm:text-sm" : "font-sans text-[11px]"
+                }`}
+              >
+                {isHi
+                  ? "मधुर संगीत के साथ पत्रिका खोलने हेतु मुहर पर स्पर्श करें"
+                  : "Tap seal to open with soft instrumental ambience"}
               </p>
             </motion.div>
           </motion.div>

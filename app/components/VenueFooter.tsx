@@ -18,12 +18,11 @@ import { downloadWeddingICS } from "../utils/calendar";
 export function VenueFooter({ lang }: { lang: LangMode }) {
   const [copied, setCopied] = useState(false);
 
-  const showHi = lang === "both" || lang === "hi";
-  const showEn = lang === "both" || lang === "en";
+  const isHi = lang === "hi";
 
   const handleCopyAddress = async () => {
     try {
-      await navigator.clipboard.writeText(VENUE.addressEn);
+      await navigator.clipboard.writeText(isHi ? VENUE.addressHi : VENUE.addressEn);
       setCopied(true);
       setTimeout(() => setCopied(false), 2600);
     } catch {
@@ -33,10 +32,14 @@ export function VenueFooter({ lang }: { lang: LangMode }) {
 
   const handleWhatsAppShare = () => {
     const url = typeof window !== "undefined" ? window.location.href : "";
-    const text = encodeURIComponent(
-      `|| श्री गणेशाय नमः ||\nYou are cordially invited to the Shubh Vivah of Chi. Siddharth Singh & Ayu. Vartika Singh on Tuesday, 19 January 2027 at Vapi, Gujarat.\n\nView Royal Invitation: ${url}`
+    const message = isHi
+      ? `|| श्री गणेशाय नमः ||\nआपको चि. सिद्धार्थ सिंह एवं आयु. वर्तिका सिंह के शुभ विवाह (मंगलवार, 19 जनवरी 2027, वापी, गुजरात) में सादर आमंत्रित किया जाता है।\n\nनिमंत्रण पत्रिका देखें: ${url}`
+      : `|| Shri Ganeshaya Namah ||\nYou are cordially invited to the Shubh Vivah of Chi. Siddharth Singh & Ayu. Vartika Singh on Tuesday, 19 January 2027 at Vapi, Gujarat.\n\nView Invitation: ${url}`;
+    window.open(
+      `https://wa.me/?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener,noreferrer"
     );
-    window.open(`https://wa.me/?text=${text}`, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -57,18 +60,23 @@ export function VenueFooter({ lang }: { lang: LangMode }) {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p className="font-sans text-[11px] uppercase tracking-[0.28em] text-gold-champagne/80">
-            {showHi && !showEn ? "विवाह स्थल एवं संपर्क" : "Venue & Contact"}
+          <p
+            className={`text-gold-champagne/80 ${
+              isHi
+                ? "font-hindi text-sm tracking-wide"
+                : "font-sans text-[11px] uppercase tracking-[0.28em]"
+            }`}
+          >
+            {isHi ? "विवाह स्थल एवं संपर्क" : "Venue & Contact"}
           </p>
-          {showHi && (
+          {isHi ? (
             <h2 className="mt-2 font-hindi-display text-3xl sm:text-5xl text-gold-foil">
               स्वागत एवं शुभ स्थल
             </h2>
-          )}
-          {showEn && (
-            <p className="mt-1 font-display text-lg sm:text-2xl text-gold-champagne tracking-[0.05em]">
+          ) : (
+            <h2 className="mt-2 font-display text-2xl sm:text-4xl text-gold-foil font-bold tracking-[0.05em]">
               {VENUE.nameEn}, Vapi
-            </p>
+            </h2>
           )}
           <LotusDivider variant="light" className="my-5" />
         </motion.div>
@@ -85,16 +93,15 @@ export function VenueFooter({ lang }: { lang: LangMode }) {
             <MapPin className="w-5 h-5" />
           </div>
 
-          {showHi && (
-            <p className="font-hindi text-lg sm:text-xl text-cream leading-relaxed max-w-xl mx-auto">
-              {VENUE.addressHi}
-            </p>
-          )}
-          {showEn && (
-            <p className="mt-2 font-body text-sm sm:text-base text-gold-champagne/90 leading-relaxed max-w-xl mx-auto">
-              {VENUE.addressEn}
-            </p>
-          )}
+          <p
+            className={`leading-relaxed max-w-xl mx-auto ${
+              isHi
+                ? "font-hindi text-lg sm:text-xl text-cream"
+                : "font-body text-sm sm:text-base text-gold-champagne/95"
+            }`}
+          >
+            {isHi ? VENUE.addressHi : VENUE.addressEn}
+          </p>
 
           {/* Action Buttons */}
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
@@ -102,27 +109,35 @@ export function VenueFooter({ lang }: { lang: LangMode }) {
               href={VENUE.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-gold-deep via-gold to-gold-deep text-crimson-deep font-sans text-xs font-semibold uppercase tracking-[0.16em] shadow-lg hover:brightness-110 transition-all"
+              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-gold-deep via-gold to-gold-deep text-crimson-deep font-semibold shadow-lg hover:brightness-110 transition-all ${
+                isHi
+                  ? "font-hindi text-sm"
+                  : "font-sans text-xs uppercase tracking-[0.16em]"
+              }`}
             >
               <MapPin className="w-3.5 h-3.5" />
-              <span>{showHi && !showEn ? "मैप पर देखें" : "Open Google Maps"}</span>
+              <span>{isHi ? "मैप पर देखें" : "Open Google Maps"}</span>
               <ExternalLink className="w-3 h-3 opacity-80" />
             </a>
 
             <button
               type="button"
               onClick={handleCopyAddress}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold/55 bg-crimson/60 text-gold-champagne font-sans text-xs font-medium uppercase tracking-[0.14em] hover:border-gold-champagne hover:bg-crimson transition-all cursor-pointer"
+              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold/55 bg-crimson/60 text-gold-champagne font-medium hover:border-gold-champagne hover:bg-crimson transition-all cursor-pointer ${
+                isHi
+                  ? "font-hindi text-sm"
+                  : "font-sans text-xs uppercase tracking-[0.14em]"
+              }`}
             >
               {copied ? (
                 <>
                   <Check className="w-3.5 h-3.5 text-emerald-300" />
-                  <span>{showHi && !showEn ? "पता कॉपी हुआ" : "Address Copied"}</span>
+                  <span>{isHi ? "पता कॉपी हुआ" : "Address Copied"}</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-3.5 h-3.5" />
-                  <span>{showHi && !showEn ? "पता कॉपी करें" : "Copy Address"}</span>
+                  <span>{isHi ? "पता कॉपी करें" : "Copy Address"}</span>
                 </>
               )}
             </button>
@@ -130,26 +145,40 @@ export function VenueFooter({ lang }: { lang: LangMode }) {
             <button
               type="button"
               onClick={downloadWeddingICS}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold/55 bg-crimson/60 text-gold-champagne font-sans text-xs font-medium uppercase tracking-[0.14em] hover:border-gold-champagne hover:bg-crimson transition-all cursor-pointer"
+              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold/55 bg-crimson/60 text-gold-champagne font-medium hover:border-gold-champagne hover:bg-crimson transition-all cursor-pointer ${
+                isHi
+                  ? "font-hindi text-sm"
+                  : "font-sans text-xs uppercase tracking-[0.14em]"
+              }`}
             >
               <CalendarPlus className="w-3.5 h-3.5" />
-              <span>{showHi && !showEn ? "कैलेंडर में सेव करें" : "Add to Calendar"}</span>
+              <span>{isHi ? "कैलेंडर में सेव करें" : "Add to Calendar"}</span>
             </button>
 
             <button
               type="button"
               onClick={handleWhatsAppShare}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold/55 bg-crimson/60 text-gold-champagne font-sans text-xs font-medium uppercase tracking-[0.14em] hover:border-gold-champagne hover:bg-crimson transition-all cursor-pointer"
+              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold/55 bg-crimson/60 text-gold-champagne font-medium hover:border-gold-champagne hover:bg-crimson transition-all cursor-pointer ${
+                isHi
+                  ? "font-hindi text-sm"
+                  : "font-sans text-xs uppercase tracking-[0.14em]"
+              }`}
             >
               <Share2 className="w-3.5 h-3.5" />
-              <span>{showHi && !showEn ? "व्हाट्सएप पर शेयर करें" : "Share Invite"}</span>
+              <span>{isHi ? "व्हाट्सएप पर शेयर करें" : "Share Invite"}</span>
             </button>
           </div>
 
           {/* Quick-tap tel: Call Buttons */}
           <div className="mt-9 pt-7 border-t border-gold/30">
-            <p className="text-[11px] font-sans uppercase tracking-[0.24em] text-gold-champagne/80 mb-4">
-              {showHi && !showEn ? "त्वरित संपर्क सूत्र (कॉल करें)" : "Quick-Tap RSVP & Family Contacts"}
+            <p
+              className={`text-gold-champagne/80 mb-4 ${
+                isHi
+                  ? "font-hindi text-sm tracking-wide"
+                  : "text-[11px] font-sans uppercase tracking-[0.24em]"
+              }`}
+            >
+              {isHi ? "त्वरित संपर्क सूत्र" : "Quick-Tap RSVP & Family Contacts"}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto">
               {VENUE.contacts.map((contact) => (
@@ -171,16 +200,32 @@ export function VenueFooter({ lang }: { lang: LangMode }) {
         {/* Closing Royal Monogram & Blessings */}
         <div className="mt-14 flex flex-col items-center">
           <SVMonogram size="sm" variant="outline" />
-          <p className="mt-4 font-hindi-display text-2xl text-gold-champagne">
-            || {showHi ? COUPLE.eventTitleHi : COUPLE.eventTitleEn} · {showHi && !showEn ? "19 जनवरी 2027" : "19 January 2027"} ||
+          <p
+            className={`mt-4 text-2xl text-gold-champagne ${
+              isHi ? "font-hindi-display" : "font-serif-regal font-bold tracking-wide"
+            }`}
+          >
+            || {isHi ? `${COUPLE.eventTitleHi} · 19 जनवरी 2027` : `${COUPLE.eventTitleEn} · 19 January 2027`} ||
           </p>
-          <p className="mt-1 font-serif-regal italic text-cream/80 text-base">
-            {showHi && !showEn
+          <p
+            className={`mt-1 text-cream/80 text-base ${
+              isHi ? "font-hindi" : "font-serif-regal italic"
+            }`}
+          >
+            {isHi
               ? "आपकी गरिमामयी उपस्थिति एवं स्नेहाशीर्वाद की प्रतीक्षा में"
               : "We eagerly await your presence & heartfelt blessings"}
           </p>
-          <p className="mt-4 font-sans text-[11px] tracking-[0.18em] uppercase text-cream/50">
-            Siddharth Singh &amp; Vartika Singh · Vapi, Gujarat
+          <p
+            className={`mt-4 text-cream/55 ${
+              isHi
+                ? "font-hindi text-xs tracking-wide"
+                : "font-sans text-[11px] tracking-[0.18em] uppercase"
+            }`}
+          >
+            {isHi
+              ? "सिद्धार्थ सिंह एवं वर्तिका सिंह · वापी, गुजरात"
+              : "Siddharth Singh & Vartika Singh · Vapi, Gujarat"}
           </p>
         </div>
       </div>

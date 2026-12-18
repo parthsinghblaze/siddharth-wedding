@@ -54,14 +54,13 @@ export function HeroSection({
     };
   }, []);
 
-  const showHi = lang === "both" || lang === "hi";
-  const showEn = lang === "both" || lang === "en";
+  const isHi = lang === "hi";
 
   const units = [
-    { value: timeLeft ? String(timeLeft.days).padStart(2, "0") : "--", labelEn: "Days", labelHi: "दिन" },
-    { value: timeLeft ? String(timeLeft.hours).padStart(2, "0") : "--", labelEn: "Hours", labelHi: "घंटे" },
-    { value: timeLeft ? String(timeLeft.minutes).padStart(2, "0") : "--", labelEn: "Minutes", labelHi: "मिनट" },
-    { value: timeLeft ? String(timeLeft.seconds).padStart(2, "0") : "--", labelEn: "Seconds", labelHi: "सेकंड" },
+    { value: timeLeft ? String(timeLeft.days).padStart(2, "0") : "--", label: isHi ? "दिन" : "Days" },
+    { value: timeLeft ? String(timeLeft.hours).padStart(2, "0") : "--", label: isHi ? "घंटे" : "Hours" },
+    { value: timeLeft ? String(timeLeft.minutes).padStart(2, "0") : "--", label: isHi ? "मिनट" : "Minutes" },
+    { value: timeLeft ? String(timeLeft.seconds).padStart(2, "0") : "--", label: isHi ? "सेकंड" : "Seconds" },
   ];
 
   return (
@@ -118,12 +117,11 @@ export function HeroSection({
               className="flex flex-col items-center"
             >
               <GaneshaIcon className="w-14 h-14 sm:w-16 sm:h-16 drop-shadow-[0_4px_18px_rgba(230,202,133,0.4)]" />
-              {showHi && (
+              {isHi ? (
                 <p className="mt-2 font-hindi text-gold-champagne text-base sm:text-lg tracking-wide">
                   {INVOCATIONS.ganeshaHi}
                 </p>
-              )}
-              {showEn && !showHi && (
+              ) : (
                 <p className="mt-2 font-serif-regal italic text-gold-champagne text-lg tracking-wider">
                   {INVOCATIONS.ganeshaEn}
                 </p>
@@ -149,13 +147,17 @@ export function HeroSection({
               transition={{ duration: 0.9, delay: 0.18 }}
               className="mt-5"
             >
-              {showHi && (
-                <p className="font-hindi-display text-xl sm:text-2xl text-gold-champagne/95 tracking-wide">
-                  {COUPLE.eventTitleHi}
-                </p>
-              )}
-              {showEn && (
-                <p className="font-sans text-[11px] sm:text-xs uppercase tracking-[0.28em] text-cream/80 mt-1">
+              {isHi ? (
+                <>
+                  <p className="font-hindi-display text-xl sm:text-2xl text-gold-champagne/95 tracking-wide">
+                    {COUPLE.eventTitleHi}
+                  </p>
+                  <p className="font-hindi text-sm text-cream/80 mt-0.5">
+                    {COUPLE.cityHi}
+                  </p>
+                </>
+              ) : (
+                <p className="font-sans text-[11px] sm:text-xs uppercase tracking-[0.28em] text-cream/85 mt-1">
                   {COUPLE.eventTitleEn} · {COUPLE.cityEn}
                 </p>
               )}
@@ -171,8 +173,8 @@ export function HeroSection({
               transition={{ duration: 1.05, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
               className="w-full"
             >
-              {showHi && !showEn ? (
-                <h1 className="font-hindi-display text-gold-foil text-4xl sm:text-5xl leading-[1.2] tracking-wide">
+              {isHi ? (
+                <h1 className="font-hindi-display text-gold-foil text-4xl sm:text-5xl leading-[1.22] tracking-wide">
                   <span className="block">{COUPLE.groom.nameHi}</span>
                   <span className="block text-2xl sm:text-3xl text-gold-champagne my-1 font-hindi">
                     एवं
@@ -188,11 +190,6 @@ export function HeroSection({
                   <span className="block">{COUPLE.bride.nameEn}</span>
                 </h1>
               )}
-              {showHi && showEn && (
-                <p className="mt-2 font-hindi text-cream/90 text-base sm:text-lg tracking-wide">
-                  चि. सिद्धार्थ सिंह (काऊ) <span className="text-gold-champagne mx-1.5">संग</span> आयु. वर्तिका सिंह (खुशी)
-                </p>
-              )}
             </motion.div>
 
             {/* Date & Venue Ribbon */}
@@ -203,19 +200,24 @@ export function HeroSection({
               transition={{ duration: 0.9, delay: 0.35 }}
               className="mt-6 inline-flex flex-col items-center gap-1 px-6 py-3 rounded-xl border border-gold/45 bg-crimson/70 shadow-inner"
             >
-              {showHi && (
-                <p className="font-hindi text-gold-champagne text-base sm:text-lg">
+              {isHi ? (
+                <p className="font-hindi text-gold-champagne text-lg sm:text-xl">
                   {COUPLE.dateHi}
                 </p>
-              )}
-              {showEn && (
+              ) : (
                 <p className="font-serif-regal text-lg sm:text-xl font-semibold tracking-wide text-cream">
                   {COUPLE.dateEn}
                 </p>
               )}
-              <p className="flex items-center gap-1.5 text-[11px] font-sans uppercase tracking-[0.18em] text-gold-champagne/85 mt-0.5">
+              <p
+                className={`flex items-center gap-1.5 text-gold-champagne/85 mt-0.5 ${
+                  isHi
+                    ? "font-hindi text-sm"
+                    : "text-[11px] font-sans uppercase tracking-[0.18em]"
+                }`}
+              >
                 <MapPin className="w-3.5 h-3.5 text-saffron" />
-                <span>{showHi && !showEn ? "अरिहंत प्रेस्टिज, वापी, गुजरात" : "Arihant Prestige · Vapi, Gujarat"}</span>
+                <span>{isHi ? "अरिहंत प्रेस्टिज · वापी, गुजरात" : "Arihant Prestige · Vapi, Gujarat"}</span>
               </p>
             </motion.div>
 
@@ -227,32 +229,39 @@ export function HeroSection({
               transition={{ duration: 0.9, delay: 0.44 }}
               className="mt-7 w-full"
             >
-              <p className="text-[11px] font-sans uppercase tracking-[0.24em] text-gold-champagne/80 mb-3">
+              <p
+                className={`text-gold-champagne/80 mb-3 ${
+                  isHi
+                    ? "font-hindi text-sm tracking-wide"
+                    : "text-[11px] font-sans uppercase tracking-[0.24em]"
+                }`}
+              >
                 {timeLeft?.isPast
-                  ? showHi && !showEn
+                  ? isHi
                     ? "शुभ विवाह उत्सव आरंभ"
                     : "The Celebration Has Begun"
-                  : showHi && !showEn
+                  : isHi
                     ? "शुभ लग्न में शेष समय"
                     : "Countdown to Shubh Vivah"}
               </p>
               <div className="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto">
                 {units.map((unit) => (
                   <div
-                    key={unit.labelEn}
+                    key={unit.label}
                     className="flex flex-col items-center justify-center py-2.5 sm:py-3 px-1 rounded-lg border border-gold/45 bg-crimson-deep/75 backdrop-blur-xs"
                   >
                     <span className="font-serif-regal tabular-nums text-2xl sm:text-3xl font-bold text-gold-champagne leading-none">
                       {unit.value}
                     </span>
-                    <span className="mt-1.5 text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.14em] text-cream/75">
-                      {showHi && !showEn ? unit.labelHi : unit.labelEn}
+                    <span
+                      className={`mt-1.5 text-cream/80 ${
+                        isHi
+                          ? "font-hindi text-xs"
+                          : "text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.14em]"
+                      }`}
+                    >
+                      {unit.label}
                     </span>
-                    {showHi && showEn && (
-                      <span className="font-hindi text-[10px] text-gold/80 leading-none mt-0.5">
-                        {unit.labelHi}
-                      </span>
-                    )}
                   </div>
                 ))}
               </div>
@@ -269,17 +278,25 @@ export function HeroSection({
               <button
                 type="button"
                 onClick={onScrollToEvents}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-gold-deep via-gold to-gold-deep text-crimson-deep font-sans text-xs font-semibold uppercase tracking-[0.18em] shadow-[0_8px_24px_rgba(0,0,0,0.4)] hover:brightness-110 transition-all cursor-pointer"
+                className={`inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-gold-deep via-gold to-gold-deep text-crimson-deep font-semibold shadow-[0_8px_24px_rgba(0,0,0,0.4)] hover:brightness-110 transition-all cursor-pointer ${
+                  isHi
+                    ? "font-hindi text-sm tracking-wide"
+                    : "font-sans text-xs uppercase tracking-[0.18em]"
+                }`}
               >
-                <span>{showHi && !showEn ? "कार्यक्रम देखें" : "View Events"}</span>
+                <span>{isHi ? "कार्यक्रम देखें" : "View Events"}</span>
               </button>
               <button
                 type="button"
                 onClick={downloadWeddingICS}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold/60 bg-crimson-deep/60 text-gold-champagne font-sans text-xs font-medium uppercase tracking-[0.15em] hover:bg-crimson/80 hover:border-gold-champagne transition-all cursor-pointer"
+                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold/60 bg-crimson-deep/60 text-gold-champagne font-medium hover:bg-crimson/80 hover:border-gold-champagne transition-all cursor-pointer ${
+                  isHi
+                    ? "font-hindi text-sm tracking-wide"
+                    : "font-sans text-xs uppercase tracking-[0.15em]"
+                }`}
               >
                 <CalendarPlus className="w-3.5 h-3.5" />
-                <span>{showHi && !showEn ? "कैलेंडर में जोड़ें" : "Save the Date"}</span>
+                <span>{isHi ? "कैलेंडर में जोड़ें" : "Save the Date"}</span>
               </button>
             </motion.div>
           </div>
@@ -290,13 +307,19 @@ export function HeroSection({
       <motion.button
         type="button"
         onClick={onScrollToEvents}
-        aria-label="Scroll down"
+        aria-label={isHi ? "नीचे स्क्रॉल करें" : "Scroll down"}
         animate={{ y: [0, 6, 0] }}
         transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
         className="relative z-10 mt-6 flex flex-col items-center gap-1 text-gold-champagne/75 hover:text-gold-champagne transition-colors cursor-pointer"
       >
-        <span className="text-[10px] font-sans uppercase tracking-[0.26em]">
-          {showHi && !showEn ? "नीचे स्क्रॉल करें" : "Scroll to Explore"}
+        <span
+          className={
+            isHi
+              ? "font-hindi text-xs tracking-wide"
+              : "text-[10px] font-sans uppercase tracking-[0.26em]"
+          }
+        >
+          {isHi ? "नीचे स्क्रॉल करें" : "Scroll to Explore"}
         </span>
         <ChevronDown className="w-4 h-4" />
       </motion.button>

@@ -20,8 +20,7 @@ import {
 export function EventsSection({ lang }: { lang: LangMode }) {
   const [activeDate, setActiveDate] = useState<string>("all");
 
-  const showHi = lang === "both" || lang === "hi";
-  const showEn = lang === "both" || lang === "en";
+  const isHi = lang === "hi";
 
   const groupedEvents = useMemo(() => {
     const filtered =
@@ -73,30 +72,34 @@ export function EventsSection({ lang }: { lang: LangMode }) {
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="text-center max-w-2xl mx-auto"
         >
-          <p className="font-sans text-[11px] uppercase tracking-[0.28em] text-gold-champagne/80">
-            {showHi && !showEn ? "शुभ प्रसंग" : "Wedding Celebrations"}
+          <p
+            className={`text-gold-champagne/80 ${
+              isHi
+                ? "font-hindi text-sm tracking-wide"
+                : "font-sans text-[11px] uppercase tracking-[0.28em]"
+            }`}
+          >
+            {isHi ? "शुभ प्रसंग" : "Wedding Celebrations"}
           </p>
-          {showHi && (
+          {isHi ? (
             <h2 className="mt-2 font-hindi-display text-4xl sm:text-5xl text-gold-foil leading-tight">
               मांगलिक कार्यक्रम
             </h2>
-          )}
-          {showEn && (
-            <p className="mt-1 font-display text-xl sm:text-2xl text-gold-champagne tracking-[0.06em]">
+          ) : (
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl text-gold-foil tracking-[0.06em] font-bold">
               Mangalik Karyakram
-            </p>
+            </h2>
           )}
           <LotusDivider variant="light" className="my-5" />
 
-          {showHi && (
+          {isHi ? (
             <div className="font-hindi text-cream/90 text-base sm:text-lg leading-relaxed space-y-0.5">
               {INVOCATIONS.ganeshaShlokaHi.map((line) => (
                 <p key={line}>{line}</p>
               ))}
             </div>
-          )}
-          {showEn && (
-            <p className="mt-2 font-serif-regal italic text-gold-champagne/80 text-sm sm:text-base">
+          ) : (
+            <p className="mt-2 font-serif-regal italic text-gold-champagne/85 text-base sm:text-lg">
               {INVOCATIONS.ganeshaShlokaEn}
             </p>
           )}
@@ -117,13 +120,17 @@ export function EventsSection({ lang }: { lang: LangMode }) {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveDate(tab.id)}
-                className={`relative shrink-0 px-4 py-2 rounded-full font-sans text-xs font-medium tracking-[0.12em] uppercase transition-all duration-300 border cursor-pointer ${
+                className={`relative shrink-0 px-4 py-2 rounded-full font-medium transition-all duration-300 border cursor-pointer ${
+                  isHi
+                    ? "font-hindi text-sm"
+                    : "font-sans text-xs tracking-[0.12em] uppercase"
+                } ${
                   isActive
                     ? "bg-gradient-to-r from-saffron to-vermilion border-gold-champagne text-cream shadow-[0_6px_18px_rgba(224,122,22,0.35)]"
                     : "bg-crimson-deep/60 border-gold/40 text-cream/80 hover:border-gold-champagne hover:text-gold-champagne"
                 }`}
               >
-                {showHi && !showEn ? tab.labelHi : tab.labelEn}
+                {isHi ? tab.labelHi : tab.labelEn}
               </button>
             );
           })}
@@ -146,18 +153,15 @@ export function EventsSection({ lang }: { lang: LangMode }) {
                   <div className="flex items-center justify-center mb-7">
                     <div className="inline-flex items-center gap-2.5 px-6 py-2 rounded-full border border-gold/60 bg-crimson-deep/90 shadow-md">
                       <Calendar className="w-3.5 h-3.5 text-gold-champagne" />
-                      <span className="font-hindi text-gold-champagne text-base sm:text-lg">
-                        {showHi && !showEn
-                          ? group.labelHi
-                          : showEn && !showHi
-                            ? group.labelEn
-                            : group.labelHi}
+                      <span
+                        className={`text-gold-champagne ${
+                          isHi
+                            ? "font-hindi text-base sm:text-lg"
+                            : "font-serif-regal text-lg font-semibold tracking-wide"
+                        }`}
+                      >
+                        {isHi ? group.labelHi : group.labelEn}
                       </span>
-                      {showHi && showEn && (
-                        <span className="hidden sm:inline font-sans text-xs uppercase tracking-[0.16em] text-cream/75 border-l border-gold/40 pl-2.5">
-                          {group.labelEn}
-                        </span>
-                      )}
                     </div>
                   </div>
 
@@ -223,12 +227,16 @@ export function EventsSection({ lang }: { lang: LangMode }) {
                             />
 
                             {event.featured && (
-                              <div className="mb-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-champagne/15 border border-gold-champagne/60 text-gold-champagne text-[10px] font-sans uppercase tracking-[0.22em] font-semibold">
+                              <div
+                                className={`mb-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-champagne/15 border border-gold-champagne/60 text-gold-champagne font-semibold ${
+                                  isHi
+                                    ? "font-hindi text-xs"
+                                    : "text-[10px] font-sans uppercase tracking-[0.22em]"
+                                }`}
+                              >
                                 <span>★</span>
                                 <span>
-                                  {showHi && !showEn
-                                    ? "मुख्य विवाह समारोह"
-                                    : "Main Wedding Ceremony"}
+                                  {isHi ? "मुख्य विवाह समारोह" : "Main Wedding Ceremony"}
                                 </span>
                               </div>
                             )}
@@ -250,7 +258,7 @@ export function EventsSection({ lang }: { lang: LangMode }) {
                               </div>
 
                               <div className="flex-1 min-w-0">
-                                {showHi && (
+                                {isHi ? (
                                   <h3
                                     className={`font-hindi-display text-2xl sm:text-[1.7rem] leading-tight ${
                                       isMaroon ? "text-gold-champagne" : "text-crimson"
@@ -258,43 +266,34 @@ export function EventsSection({ lang }: { lang: LangMode }) {
                                   >
                                     {event.titleHi}
                                   </h3>
-                                )}
-                                {showEn && (
-                                  <p
-                                    className={`font-serif-regal font-semibold tracking-wide ${
-                                      showHi ? "text-base sm:text-lg" : "text-2xl"
-                                    } ${isMaroon ? "text-cream/95" : "text-espresso"}`}
+                                ) : (
+                                  <h3
+                                    className={`font-serif-regal font-bold tracking-wide text-2xl leading-tight ${
+                                      isMaroon ? "text-gold-champagne" : "text-crimson"
+                                    }`}
                                   >
                                     {event.titleEn}
-                                  </p>
+                                  </h3>
                                 )}
 
                                 {/* Time pill */}
                                 <div
-                                  className={`mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-sans ${
-                                    isMaroon ? "text-gold-champagne/90" : "text-vermilion"
-                                  }`}
+                                  className={`mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs ${
+                                    isHi ? "font-hindi text-sm" : "font-sans"
+                                  } ${isMaroon ? "text-gold-champagne/90" : "text-vermilion"}`}
                                 >
                                   <span className="inline-flex items-center gap-1.5 font-semibold tracking-wide">
                                     <Clock className="w-3.5 h-3.5" />
-                                    <span>
-                                      {showHi && !showEn
-                                        ? event.timeHi
-                                        : showEn && !showHi
-                                          ? event.timeEn
-                                          : `${event.timeEn} · ${event.timeHi}`}
-                                    </span>
+                                    <span>{isHi ? event.timeHi : event.timeEn}</span>
                                   </span>
                                 </div>
 
                                 <p
-                                  className={`mt-2.5 text-sm leading-relaxed ${
+                                  className={`mt-2.5 leading-relaxed ${
                                     isMaroon ? "text-cream/85" : "text-espresso-muted"
-                                  } ${showHi && !showEn ? "font-hindi text-[15px]" : "font-body"}`}
+                                  } ${isHi ? "font-hindi text-[15px]" : "font-body text-sm"}`}
                                 >
-                                  {showHi && !showEn
-                                    ? event.descriptionHi
-                                    : event.descriptionEn}
+                                  {isHi ? event.descriptionHi : event.descriptionEn}
                                 </p>
 
                                 {event.noteEn && (
@@ -303,7 +302,7 @@ export function EventsSection({ lang }: { lang: LangMode }) {
                                       isMaroon ? "text-gold-champagne/70" : "text-espresso-muted/75"
                                     }`}
                                   >
-                                    {showHi && !showEn ? event.noteHi : event.noteEn}
+                                    {isHi ? event.noteHi : event.noteEn}
                                   </p>
                                 )}
                               </div>

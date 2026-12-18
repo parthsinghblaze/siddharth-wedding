@@ -1,4 +1,4 @@
-export type LangMode = "both" | "hi" | "en";
+export type LangMode = "hi" | "en";
 
 export type EventIconType =
   | "urdi"
@@ -335,7 +335,7 @@ export const VINIT = {
 
 export const BAL_AGRAH = {
   titleHi: "बाल आग्रह",
-  titleEn: "Bal Agrah · Kids' Special Invitation",
+  titleEn: "Kids' Special Invitation",
   verseHi: [
     "सजेगी महफिल, गूंजेगी शहनाई,",
     "भैया की शादी में जरुर देना बधाई ।",
