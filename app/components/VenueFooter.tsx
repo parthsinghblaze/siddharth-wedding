@@ -1,46 +1,16 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { motion } from "motion/react";
-import {
-  CalendarPlus,
-  Check,
-  Copy,
-  ExternalLink,
-  MapPin,
-  Phone,
-  Share2,
-} from "./Icons";
+import { ExternalLink, MapPin, Phone } from "./Icons";
 import { COUPLE, VENUE, type LangMode } from "../data/weddingData";
 import { LotusDivider, MandalaWatermark, SVMonogram } from "./Ornaments";
-import { downloadWeddingICS } from "../utils/calendar";
+
+const GOOGLE_MAPS_EMBED_URL =
+  "https://maps.google.com/maps?q=Arihant+Prestige,+Kachigam+Road,+Vapi,+Gujarat&t=&z=16&ie=UTF8&iwloc=&output=embed";
 
 export function VenueFooter({ lang }: { lang: LangMode }) {
-  const [copied, setCopied] = useState(false);
-
   const isHi = lang === "hi";
-
-  const handleCopyAddress = async () => {
-    try {
-      await navigator.clipboard.writeText(isHi ? VENUE.addressHi : VENUE.addressEn);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2600);
-    } catch {
-      // Clipboard fallback ignored
-    }
-  };
-
-  const handleWhatsAppShare = () => {
-    const url = typeof window !== "undefined" ? window.location.href : "";
-    const message = isHi
-      ? `|| श्री गणेशाय नमः ||\nआपको चि. सिद्धार्थ सिंह एवं आयु. वर्तिका सिंह के शुभ विवाह (मंगलवार, 19 जनवरी 2027, वापी, गुजरात) में सादर आमंत्रित किया जाता है।\n\nनिमंत्रण पत्रिका देखें: ${url}`
-      : `|| Shri Ganeshaya Namah ||\nYou are cordially invited to the Shubh Vivah of Chi. Siddharth Singh & Ayu. Vartika Singh on Tuesday, 19 January 2027 at Vapi, Gujarat.\n\nView Invitation: ${url}`;
-    window.open(
-      `https://wa.me/?text=${encodeURIComponent(message)}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
-  };
 
   return (
     <footer
@@ -103,70 +73,38 @@ export function VenueFooter({ lang }: { lang: LangMode }) {
             {isHi ? VENUE.addressHi : VENUE.addressEn}
           </p>
 
-          {/* Action Buttons */}
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          {/* Embedded Google Maps iframe for Arihant Prestige */}
+          <div className="mt-7 w-full overflow-hidden rounded-xl border border-gold/55 shadow-[0_14px_36px_rgba(0,0,0,0.42)] bg-crimson-deep">
+            <iframe
+              title={
+                isHi
+                  ? "अरिहंत प्रेस्टिज, वापी मानचित्र"
+                  : "Arihant Prestige, Kachigam Road, Vapi Map"
+              }
+              src={GOOGLE_MAPS_EMBED_URL}
+              className="w-full h-[280px] sm:h-[340px] border-0"
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+
+          {/* Open in Google Maps CTA */}
+          <div className="mt-6 flex items-center justify-center">
             <a
               href={VENUE.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-gold-deep via-gold to-gold-deep text-crimson-deep font-semibold shadow-lg hover:brightness-110 transition-all ${
+              className={`inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-gold-deep via-gold to-gold-deep text-crimson-deep font-semibold shadow-lg hover:brightness-110 transition-all ${
                 isHi
-                  ? "font-hindi text-sm"
-                  : "font-sans text-xs uppercase tracking-[0.16em]"
+                  ? "font-hindi text-base"
+                  : "font-sans text-xs sm:text-sm uppercase tracking-[0.16em]"
               }`}
             >
-              <MapPin className="w-3.5 h-3.5" />
+              <MapPin className="w-4 h-4" />
               <span>{isHi ? "मैप पर देखें" : "Open Google Maps"}</span>
-              <ExternalLink className="w-3 h-3 opacity-80" />
+              <ExternalLink className="w-3.5 h-3.5 opacity-80" />
             </a>
-
-            <button
-              type="button"
-              onClick={handleCopyAddress}
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold/55 bg-crimson/60 text-gold-champagne font-medium hover:border-gold-champagne hover:bg-crimson transition-all cursor-pointer ${
-                isHi
-                  ? "font-hindi text-sm"
-                  : "font-sans text-xs uppercase tracking-[0.14em]"
-              }`}
-            >
-              {copied ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-emerald-300" />
-                  <span>{isHi ? "पता कॉपी हुआ" : "Address Copied"}</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5" />
-                  <span>{isHi ? "पता कॉपी करें" : "Copy Address"}</span>
-                </>
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={downloadWeddingICS}
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold/55 bg-crimson/60 text-gold-champagne font-medium hover:border-gold-champagne hover:bg-crimson transition-all cursor-pointer ${
-                isHi
-                  ? "font-hindi text-sm"
-                  : "font-sans text-xs uppercase tracking-[0.14em]"
-              }`}
-            >
-              <CalendarPlus className="w-3.5 h-3.5" />
-              <span>{isHi ? "कैलेंडर में सेव करें" : "Add to Calendar"}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleWhatsAppShare}
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold/55 bg-crimson/60 text-gold-champagne font-medium hover:border-gold-champagne hover:bg-crimson transition-all cursor-pointer ${
-                isHi
-                  ? "font-hindi text-sm"
-                  : "font-sans text-xs uppercase tracking-[0.14em]"
-              }`}
-            >
-              <Share2 className="w-3.5 h-3.5" />
-              <span>{isHi ? "व्हाट्सएप पर शेयर करें" : "Share Invite"}</span>
-            </button>
           </div>
 
           {/* Quick-tap tel: Call Buttons */}
