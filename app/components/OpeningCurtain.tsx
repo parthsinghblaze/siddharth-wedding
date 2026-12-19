@@ -254,7 +254,7 @@ export function OpeningCurtain({
                 <button
                   type="button"
                   onClick={handleOpen}
-                  className={`mt-7 inline-flex items-center justify-center px-9 py-4 rounded-full bg-gradient-to-r from-[#C99B3B] via-[#F4D98D] to-[#C99B3B] text-[#2B030C] border border-[#FFF2CA]/70 shadow-[0_12px_30px_rgba(0,0,0,0.5),0_0_24px_rgba(223,185,98,0.22)] transition-all duration-400 hover:brightness-110 hover:scale-[1.03] cursor-pointer ${
+                  className={`mt-7 inline-flex items-center justify-center px-9 py-4 rounded-full bg-gradient-to-r from-[#C99B3B] via-[#F4D98D] to-[#C99B3C] text-[#2B030C] border border-[#FFF2CA]/70 shadow-[0_12px_30px_rgba(0,0,0,0.5),0_0_24px_rgba(223,185,98,0.22)] transition-all duration-400 hover:brightness-110 hover:scale-[1.03] cursor-pointer ${
                     isHi
                       ? "font-hindi text-lg font-bold tracking-wide"
                       : "font-sans text-sm font-bold uppercase tracking-[0.2em]"
@@ -262,16 +262,6 @@ export function OpeningCurtain({
                 >
                   {isHi ? "निमंत्रण खोलें" : "Open Invitation"}
                 </button>
-
-                <p
-                  className={`mt-3.5 text-[#FFEED2]/70 ${
-                    isHi ? "font-hindi text-sm" : "font-sans text-xs tracking-wide"
-                  }`}
-                >
-                  {isHi
-                    ? "मधुर संगीत के साथ पत्रिका खोलने हेतु क्लिक करें"
-                    : "Tap to enter with soft instrumental ambience"}
-                </p>
               </div>
             </div>
           </motion.div>
