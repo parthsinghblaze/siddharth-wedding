@@ -412,8 +412,8 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
     dateGroupLabelEn: "Wednesday, 20 January 2027",
     titleHi: "कन्या विदाई",
     titleEn: "Kanya Vidai",
-    dayDateHi: "बुधवार दि. 20/01/2027*",
-    dayDateEn: "Wednesday, 20 Jan 2027*",
+    dayDateHi: "बुधवार दि. 20/01/2027",
+    dayDateEn: "Wednesday, 20 Jan 2027",
     timeHi: "प्रातः",
     timeEn: "Morning",
     descriptionHi: "स्नेह, आशीर्वाद और नम आँखों के साथ नववधू का शुभ प्रस्थान।",
@@ -433,9 +433,6 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
       panelBg: "rgba(48, 18, 30, 0.60)",
     },
     theme: "ivory",
-    noteHi: "*मुद्रित पत्रिका में तिथि 20/02/2026 अंकित है (संभवतः 20/01/2027)।",
-    noteEn:
-      "*Printed card lists 20/02/2026 (appears to be a typo for 20/01/2027, Wednesday).",
   },
 ];
 

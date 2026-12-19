@@ -18,9 +18,9 @@ export interface AmbientAudioHandle {
 const TRACK_SRC =
   "/Sahiba%20(Music%20Video)%20Jasleen%20Royal%20Vijay%20Deverakonda%20Radhika%20Madan%20Stebin%20Priya%20Aditya%20Sudhanshu.mp3";
 
-// Both initial playback (on Open Invitation tap) and every loop start at 38s with smooth fade.
-const INITIAL_START_SEC = 38;
-const LOOP_START_SEC = 38;
+// Both initial playback (on Open Invitation tap) and every loop start at 37s with smooth fade.
+const INITIAL_START_SEC = 37;
+const LOOP_START_SEC = 37;
 const TARGET_VOLUME = 0.65;
 const FADE_IN_MS = 2400;
 const LOOP_FADE_IN_MS = 1800;
@@ -29,7 +29,7 @@ const END_FADE_WINDOW_SEC = 2.5;
 
 /**
  * Plays the wedding soundtrack MP3 with smooth fade-in/fade-out.
- * Starts at 38s when the guest taps Open Invitation and loops back to 38s.
+ * Starts at 37s when the guest taps Open Invitation and loops back to 37s.
  */
 export const AmbientAudioButton = forwardRef<AmbientAudioHandle>(
   function AmbientAudioButton(_, ref) {
@@ -189,7 +189,7 @@ export const AmbientAudioButton = forwardRef<AmbientAudioHandle>(
       const audio = audioRef.current;
       if (!audio) return;
 
-      // Pre-seek the playhead to 38s once metadata loads so tapping Open Invitation
+      // Pre-seek the playhead to 37s once metadata loads so tapping Open Invitation
       // starts playback instantly inside the user gesture on all mobile browsers.
       const preseek = () => {
         if (!hasStartedRef.current && Number.isFinite(audio.duration) && audio.duration > INITIAL_START_SEC) {
@@ -206,7 +206,7 @@ export const AmbientAudioButton = forwardRef<AmbientAudioHandle>(
         audio.addEventListener("loadedmetadata", preseek, { once: true });
       }
 
-      // Softly fade out during the final seconds right before looping back to 38s
+      // Softly fade out during the final seconds right before looping back to 37s
       const handleTimeUpdate = () => {
         if (userPausedRef.current || audio.paused) return;
         if (!Number.isFinite(audio.duration) || audio.duration <= END_FADE_WINDOW_SEC) {
