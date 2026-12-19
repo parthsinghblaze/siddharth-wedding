@@ -7,7 +7,7 @@ import { CalendarPlus, ChevronDown } from "./Icons";
 import { COUPLE, INVOCATIONS, WEDDING_DATE_ISO, type LangMode } from "../data/weddingData";
 import { FloatingParticles } from "./FloatingParticles";
 import { GaneshaIcon, LotusDivider } from "./Ornaments";
-import { downloadWeddingICS } from "../utils/calendar";
+import { openGoogleCalendar } from "../utils/calendar";
 
 interface TimeLeft {
   days: number;
@@ -213,39 +213,25 @@ export function HeroSection({
         </motion.div>
       </div>
 
-      {/* Calm Bottom Action & Scroll Anchor */}
+      {/* Calm Bottom Save Date Action & Scroll Anchor */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.85, delay: 0.48 }}
         className="relative z-10 flex flex-col items-center gap-4 pb-1"
       >
-        <div className="flex items-center gap-5">
-          <button
-            type="button"
-            onClick={onScrollToEvents}
-            className={`px-7 py-3 rounded-full bg-gradient-to-r from-[#C89B3C] via-[#F2D588] to-[#C89B3C] text-[#2B030C] font-bold shadow-[0_10px_28px_rgba(0,0,0,0.5)] hover:brightness-110 transition-all cursor-pointer ${
-              isHi
-                ? "font-hindi text-base tracking-wide"
-                : "font-sans text-xs sm:text-sm uppercase tracking-[0.18em]"
-            }`}
-          >
-            {isHi ? "कार्यक्रम देखें" : "View Events"}
-          </button>
-
-          <button
-            type="button"
-            onClick={downloadWeddingICS}
-            className={`inline-flex items-center gap-2 text-[#F4DA92] hover:text-[#FFF4DE] transition-colors cursor-pointer drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] ${
-              isHi
-                ? "font-hindi text-base tracking-wide"
-                : "font-sans text-xs sm:text-sm uppercase tracking-[0.16em]"
-            }`}
-          >
-            <CalendarPlus className="w-4 h-4" />
-            <span>{isHi ? "सेव करें" : "Save Date"}</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={openGoogleCalendar}
+          className={`inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#C89B3C] via-[#F2D588] to-[#C89B3C] text-[#2B030C] font-bold shadow-[0_10px_28px_rgba(0,0,0,0.5)] hover:brightness-110 hover:scale-[1.03] transition-all cursor-pointer ${
+            isHi
+              ? "font-hindi text-base tracking-wide"
+              : "font-sans text-xs sm:text-sm uppercase tracking-[0.18em]"
+          }`}
+        >
+          <CalendarPlus className="w-4 h-4 shrink-0" />
+          <span>{isHi ? "तारीख सेव करें" : "Save the Date"}</span>
+        </button>
 
         <motion.button
           type="button"

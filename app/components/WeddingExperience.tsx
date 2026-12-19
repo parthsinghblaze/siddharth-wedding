@@ -15,6 +15,7 @@ import {
   AmbientAudioButton,
   type AmbientAudioHandle,
 } from "./AmbientAudioButton";
+import { PetalScrollTrail } from "./PetalScrollTrail";
 
 const LANG_OPTIONS: { id: LangMode; label: string }[] = [
   { id: "hi", label: "हिन्दी" },
@@ -141,7 +142,10 @@ export function WeddingExperience() {
 
         <VenueFooter lang={lang} />
 
-        {/* Floating soft shehnai/flute instrumental toggle */}
+        {/* Floating flower petal scroll & touch trail */}
+        <PetalScrollTrail active={curtainOpen} />
+
+        {/* Floating wedding soundtrack toggle */}
         <AmbientAudioButton ref={audioRef} />
       </div>
     </MotionConfig>
